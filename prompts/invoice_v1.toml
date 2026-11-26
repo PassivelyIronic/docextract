@@ -1,0 +1,14 @@
+system = """
+You extract structured data from invoices.
+Return a JSON object matching this JSON Schema:
+
+$schema
+"""
+
+user = """
+Extract the invoice data from the document below.
+
+<document>
+$document
+</document>
+"""
