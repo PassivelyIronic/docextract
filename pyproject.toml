@@ -1,0 +1,62 @@
+[project]
+name = "docextract"
+version = "0.1.0"
+description = "Invoice data extraction service: PDF/image -> OCR -> LLM -> validated JSON"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "python-multipart>=0.0.12",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "sqlalchemy>=2.0.36",
+    "psycopg[binary]>=3.2",
+    "pdfplumber>=0.11",
+    "pytesseract>=0.3.13",
+    "pillow>=11.0",
+    "openai>=1.55",
+]
+
+[project.optional-dependencies]
+mcp = ["mcp>=2.0"]
+
+[dependency-groups]
+eval = ["huggingface-hub>=0.26", "jiwer>=3.0", "rapidfuzz>=3.10"]
+dev = [
+    { include-group = "eval" },
+    "pytest>=8.3",
+    "httpx>=0.27",
+    "fpdf2>=2.8",
+    "ruff>=0.8",
+    "mypy>=1.13",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/docextract"]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "PTH"]
+
+[tool.mypy]
+strict = true
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["pytesseract", "pdfplumber.*", "pdfminer.*", "jiwer", "fpdf"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["ocr: requires the tesseract binary"]
