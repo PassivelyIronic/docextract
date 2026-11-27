@@ -11,11 +11,14 @@ import re
 import statistics
 import time
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import UTC, datetime
+from functools import partial
 from pathlib import Path
+from threading import Event, Lock
 from typing import Any, Literal
 
+import openai
 from PIL import Image
 
 from docextract.config import get_settings
@@ -28,7 +31,7 @@ from docextract.evaluation.field_metrics import (
     group_scores,
 )
 from docextract.extraction.extractor import InvoiceExtractor
-from docextract.extraction.llm import OpenAICompatibleClient
+from docextract.extraction.llm import LLMClient, LLMResponse, Message, OpenAICompatibleClient
 from docextract.extraction.ocr import OCR_PRESETS, TesseractOcr
 from docextract.extraction.prompts import load_prompt
 
@@ -37,11 +40,34 @@ os.environ.setdefault("OMP_THREAD_LIMIT", "1")
 Source = Literal["reference", "ocr"]
 
 
+class RateLimitedClient:
+    """Spaces requests evenly so parallel workers stay under a requests-per-minute quota."""
+
+    def __init__(self, inner: LLMClient, requests_per_minute: float) -> None:
+        self._inner = inner
+        self._interval_s = 60.0 / requests_per_minute
+        self._lock = Lock()
+        self._next_slot = 0.0
+
+    @property
+    def model(self) -> str:
+        return self._inner.model
+
+    def complete_json(self, messages: list[Message]) -> LLMResponse:
+        with self._lock:
+            now = time.monotonic()
+            slot = max(now, self._next_slot)
+            self._next_slot = slot + self._interval_s
+        time.sleep(max(0.0, slot - now))
+        return self._inner.complete_json(messages)
+
+
 @dataclass(frozen=True)
 class Pipeline:
     source: Source
     ocr: TesseractOcr
     extractor: InvoiceExtractor
+    quota_exhausted: Event = field(default_factory=Event)
 
 
 def document_text(pipeline: Pipeline, sample: InvoiceSample) -> str:
@@ -51,13 +77,19 @@ def document_text(pipeline: Pipeline, sample: InvoiceSample) -> str:
         return pipeline.ocr.read(image)
 
 
-def evaluate_sample(pipeline: Pipeline, sample: InvoiceSample) -> dict[str, Any]:
+def evaluate_sample(pipeline: Pipeline, sample: InvoiceSample) -> dict[str, Any] | None:
+    """Score one sample; None means it was skipped because the provider's daily quota ran out."""
+    if pipeline.quota_exhausted.is_set():
+        return None
     truth = ground_truth_to_invoice(sample.annotation)
     row: dict[str, Any] = {"id": sample.id, "truth": truth.model_dump(mode="json")}
     started = time.perf_counter()
     try:
         result = pipeline.extractor.extract(document_text(pipeline, sample))
     except (ExtractionError, LLMError) as exc:
+        if _is_daily_quota_error(exc):
+            pipeline.quota_exhausted.set()
+            return None
         return row | {
             "error": f"{type(exc).__name__}: {exc}",
             "scores": dict.fromkeys(compare_invoices(truth, truth), 0.0),
@@ -126,16 +158,19 @@ def main() -> None:
     parser.add_argument("--base-url", default=settings.llm_base_url)
     parser.add_argument("--limit", type=int, default=50)
     parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--rpm", type=float, help="client-side requests-per-minute cap")
     parser.add_argument("--out-dir", type=Path, default=Path("eval/results"))
     args = parser.parse_args()
 
-    llm = OpenAICompatibleClient.connect(
+    llm: LLMClient = OpenAICompatibleClient.connect(
         model=args.model,
         api_key=settings.llm_api_key.get_secret_value(),
         base_url=args.base_url,
         timeout_s=settings.llm_timeout_s,
         max_retries=6,
     )
+    if args.rpm:
+        llm = RateLimitedClient(llm, args.rpm)
     pipeline = Pipeline(
         source=args.source,
         ocr=TesseractOcr.from_preset(args.ocr_preset, settings.ocr_lang),
@@ -150,10 +185,17 @@ def main() -> None:
 
     rows: list[dict[str, Any]] = []
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        for row in pool.map(lambda sample: evaluate_sample(pipeline, sample), samples):
+        for row in pool.map(partial(evaluate_sample, pipeline), samples):
+            if row is None:
+                continue
             rows.append(row)
             status = row.get("error") or f"overall={statistics.mean(row['scores'].values()):.2f}"
             print(f"[{len(rows)}/{len(samples)}] {row['id']} {status}")
+
+    if pipeline.quota_exhausted.is_set():
+        print(f"\nDaily quota exhausted: scored {len(rows)} of {len(samples)} samples.")
+    if not rows:
+        return
 
     config = {
         "source": args.source,
@@ -176,6 +218,12 @@ def main() -> None:
         newline="\n",
     )
     print(f"\nSaved {out_path}")
+
+
+def _is_daily_quota_error(error: Exception) -> bool:
+    # Per-minute limits are retried by the SDK; a daily limit will not recover during this run.
+    cause = error.__cause__
+    return isinstance(cause, openai.RateLimitError) and "PerDay" in str(cause.body)
 
 
 def _mean(values: Any) -> float:
