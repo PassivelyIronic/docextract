@@ -1,12 +1,15 @@
 import shutil
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from io import BytesIO
 from pathlib import Path
 
 import pytest
 from fpdf import FPDF
 from PIL import Image, ImageDraw, ImageFont
+from sqlalchemy.orm import Session
 
+from docextract.db.models import Base
+from docextract.db.session import build_engine, build_session_factory
 from docextract.extraction.llm import LLMResponse, Message
 
 PROMPTS_DIR = Path(__file__).resolve().parents[1] / "prompts"
@@ -84,3 +87,12 @@ class FakeLLM:
 @pytest.fixture
 def prompts_dir() -> Path:
     return PROMPTS_DIR
+
+
+@pytest.fixture
+def session() -> Iterator[Session]:
+    engine = build_engine("sqlite+pysqlite:///:memory:")
+    Base.metadata.create_all(engine)
+    with build_session_factory(engine)() as db_session:
+        yield db_session
+    engine.dispose()
