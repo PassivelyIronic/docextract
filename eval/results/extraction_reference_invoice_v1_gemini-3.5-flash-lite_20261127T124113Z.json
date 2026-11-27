@@ -1,0 +1,5021 @@
+{
+  "config": {
+    "source": "reference",
+    "ocr_preset": null,
+    "prompt": "invoice_v1",
+    "model": "gemini-3.5-flash-lite",
+    "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/"
+  },
+  "summary": {
+    "samples": 50,
+    "failed": 0,
+    "needed_repair": 2,
+    "mean_attempts": 1.04,
+    "mean_input_tokens": 1711.52,
+    "mean_output_tokens": 435.6,
+    "mean_latency_s": 19.693495183999186,
+    "fields": {
+      "invoice_number": 1.0,
+      "invoice_date": 0.64,
+      "due_date": 1.0,
+      "seller_name": 0.94,
+      "client_name": 0.9,
+      "seller_address": 0.68,
+      "client_address": 0.66,
+      "tax": 1.0,
+      "total": 0.96,
+      "items_count": 0.96,
+      "items_total_price_f1": 0.3984615384615385,
+      "overall": 0.8307692307692308
+    },
+    "groups": {
+      "invoice_no": 1.0,
+      "dates": 0.8200000000000001,
+      "parties": 0.795,
+      "amounts": 0.98,
+      "items": 0.6792307692307692
+    }
+  },
+  "samples": [
+    {
+      "id": "batch1-1385",
+      "truth": {
+        "invoice_number": "61942465",
+        "invoice_date": "2012-08-27",
+        "due_date": null,
+        "seller": {
+          "name": "Jones Ltd",
+          "address": "USNV Rush\nFPO AP 95885"
+        },
+        "client": {
+          "name": "Williams, Kelley and Watts",
+          "address": "441 David Mews\nPort Sharifurt, ID 47380"
+        },
+        "items": [
+          {
+            "description": "DESIGNER MICHAEL KORS\nDRESS SIZE S",
+            "quantity": "2.00",
+            "total_price": "44.00"
+          }
+        ],
+        "tax": "4.00",
+        "discount": null,
+        "total": "44.00",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "61942465",
+        "invoice_date": "2012-08-27",
+        "due_date": null,
+        "seller": {
+          "name": "Jones Ltd",
+          "address": "USNV Rush 441 David Mews FPO AP 95885 Port Sharifurt"
+        },
+        "client": {
+          "name": "Williams, Kelley and Watts",
+          "address": null
+        },
+        "items": [
+          {
+            "description": "DESIGNER MICHAEL KORS DRESS SIZE S",
+            "quantity": "2",
+            "total_price": "40"
+          }
+        ],
+        "tax": "4",
+        "discount": null,
+        "total": "44",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GB6OZVVK77498620703333",
+          "payment_method": "IBAN"
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 1.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 1.0,
+        "seller_address": 0.0,
+        "client_address": 0.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 0.0
+      },
+      "attempts": 1,
+      "input_tokens": 1479,
+      "output_tokens": 263,
+      "latency_s": 1.2429857000242919
+    },
+    {
+      "id": "batch1-0229",
+      "truth": {
+        "invoice_number": "87958388",
+        "invoice_date": "2016-04-11",
+        "due_date": null,
+        "seller": {
+          "name": "Robinson and Sons",
+          "address": "PSC 9668, Box 0970\nAPO AP 52365"
+        },
+        "client": {
+          "name": "Jackson-Cardenas",
+          "address": "36484 Richard Extensions Suite 325\nNorth Valeriehaven, AZ 79970"
+        },
+        "items": [
+          {
+            "description": "16\"x16\" Marble Top Customize Table Lapis Lazuli Marquetry Inlaid Halloween Gift",
+            "quantity": "3.00",
+            "total_price": "2640.00"
+          },
+          {
+            "description": "16\"x16\" White Marble Top Counter Table Malachite Inlay Marquetry Art Home D\u00e9cor",
+            "quantity": "3.00",
+            "total_price": "2461.77"
+          }
+        ],
+        "tax": "463.80",
+        "discount": null,
+        "total": "5101.77",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "87958388",
+        "invoice_date": "2016-11-04",
+        "due_date": null,
+        "seller": {
+          "name": "Robinson and Sons",
+          "address": "PSC 9668, Box 0970\nAPO AP 52365"
+        },
+        "client": {
+          "name": "Jackson-Cardenas",
+          "address": "36484 Richard Extensions Suite 325\nNorth Valeriehaven, AZ 79970"
+        },
+        "items": [
+          {
+            "description": "16\"xl6\" Marble Top Customize Table Lapis Lazuli Marquetry Inlaid Halloween Gift",
+            "quantity": "3",
+            "total_price": "2640"
+          },
+          {
+            "description": "16\"xl6\" White Marble Top Counter Table Malachite Inlay Marquetry Art Home Decor",
+            "quantity": "3",
+            "total_price": "2461.77"
+          }
+        ],
+        "tax": "463.8",
+        "discount": null,
+        "total": "5101.77",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": "IBAN: GBS1OLQL96796729193422"
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 0.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 1.0,
+        "seller_address": 1.0,
+        "client_address": 1.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 1.0
+      },
+      "attempts": 1,
+      "input_tokens": 1591,
+      "output_tokens": 367,
+      "latency_s": 6.047086999984458
+    },
+    {
+      "id": "batch1-0052",
+      "truth": {
+        "invoice_number": "36033621",
+        "invoice_date": "2017-04-18",
+        "due_date": null,
+        "seller": {
+          "name": "Walton PLC",
+          "address": "50871 Isaac Fields Apt. 331\nCaseyton, AR 78118"
+        },
+        "client": {
+          "name": "Mitchell and Sons",
+          "address": "654 Benjamin Mission\nWest David, SD 15741"
+        },
+        "items": [
+          {
+            "description": "DC Kids Turbo Skate Shoe (Little Kid/Big Kid) Color WHITE/ROYAL",
+            "quantity": "4.00",
+            "total_price": "242.00"
+          },
+          {
+            "description": "Easy No Tie Rubber Shoe Laces Colored Trainers Snickers Kids + Adults Shoelaces",
+            "quantity": "1.00",
+            "total_price": "1.71"
+          }
+        ],
+        "tax": "22.16",
+        "discount": null,
+        "total": "243.71",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "36033621",
+        "invoice_date": "2017-04-18",
+        "due_date": null,
+        "seller": {
+          "name": "Walton PLC",
+          "address": "50871 Isaac Fields Apt: 331\nCaseyton, AR 78118"
+        },
+        "client": {
+          "name": "Mitchell and Sons",
+          "address": "654 Benjamin Mission\nWest David, SD 15741"
+        },
+        "items": [
+          {
+            "description": "DC Kids Turbo Skate Shoe (Little Kid/Big Kid) Color WHITEIROYAL",
+            "quantity": "4",
+            "total_price": "242"
+          },
+          {
+            "description": "Easy No Tie Rubber Shoe Laces Colored Trainers Snickers Kids + Adults Shoelaces",
+            "quantity": "1",
+            "total_price": "1.71"
+          }
+        ],
+        "tax": "22.16",
+        "discount": null,
+        "total": "243.71",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GB24XGS063736958329533",
+          "payment_method": "IBAN"
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 1.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 1.0,
+        "seller_address": 1.0,
+        "client_address": 1.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 1.0
+      },
+      "attempts": 1,
+      "input_tokens": 1548,
+      "output_tokens": 346,
+      "latency_s": 11.050803899997845
+    },
+    {
+      "id": "batch1-0564",
+      "truth": {
+        "invoice_number": "77307465",
+        "invoice_date": "2014-08-12",
+        "due_date": null,
+        "seller": {
+          "name": "Warren, Henry and Ellis",
+          "address": "3243 Brandon Flat\nPort Williamfurt, UT 22117"
+        },
+        "client": {
+          "name": "Moore and Sons",
+          "address": "20959 Cunningham Rapids\nReeveshaven, NJ 43746"
+        },
+        "items": [
+          {
+            "description": "Vintage Gothic Lolita Dress\nWomen Loose Puff Sleeve Pure\nColor Princess Dresses",
+            "quantity": "1.00",
+            "total_price": "25.05"
+          },
+          {
+            "description": "R&M; RICHARDS WOMAN'S\nBLUE DRESS With Rhinestone\nAccent Short Sleeves Sz 16W\nNWT",
+            "quantity": "5.00",
+            "total_price": "164.94"
+          }
+        ],
+        "tax": "17.27",
+        "discount": null,
+        "total": "189.99",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "77307465",
+        "invoice_date": "2014-12-08",
+        "due_date": null,
+        "seller": {
+          "name": "Warren, Henry and Ellis",
+          "address": "3243 Brandon Flat\nPort Williamfurt, UT 22117"
+        },
+        "client": {
+          "name": "Moore and Sons",
+          "address": "20959 Cunningham Rapids\nReeveshaven, NJ 43746"
+        },
+        "items": [
+          {
+            "description": "Vintage Gothic Lolita Dress",
+            "quantity": "1",
+            "total_price": "25.05"
+          },
+          {
+            "description": "Women Loose Puff Sleeve Pure Color Princess Dresses 2 R&M RICHARDS WOMAN'S BLUE DRESS With Rhinestone Accent Short Sleeves Sz 16W NWT",
+            "quantity": "5",
+            "total_price": "164.94"
+          }
+        ],
+        "tax": "17.27",
+        "discount": null,
+        "total": "189.99",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GB95OGSV36555708398085",
+          "payment_method": "IBAN"
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 0.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 1.0,
+        "seller_address": 1.0,
+        "client_address": 1.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 1.0
+      },
+      "attempts": 1,
+      "input_tokens": 1555,
+      "output_tokens": 354,
+      "latency_s": 15.92205999995349
+    },
+    {
+      "id": "batch1-0502",
+      "truth": {
+        "invoice_number": "33289699",
+        "invoice_date": "2012-12-24",
+        "due_date": null,
+        "seller": {
+          "name": "Hall-Martinez",
+          "address": "3197 Jillian Forks Suite 115\nKimchester, HI 43821"
+        },
+        "client": {
+          "name": "Haynes-Woods",
+          "address": "USNV Gilbert\nFPO AP 32645"
+        },
+        "items": [
+          {
+            "description": "Nintendo GameCube Console\nDOL-001 Black w/ Controller,\nPower, A/V,",
+            "quantity": "5.00",
+            "total_price": "439.95"
+          }
+        ],
+        "tax": "40.00",
+        "discount": null,
+        "total": "439.95",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "33289699",
+        "invoice_date": "2012-12-24",
+        "due_date": null,
+        "seller": {
+          "name": "Hall-Martinez",
+          "address": "3197 Jillian Forks Suite 115\nGilbert Kimchester, HI 43821"
+        },
+        "client": {
+          "name": "Haynes-Woods",
+          "address": "USNV\nFPO AP 32645"
+        },
+        "items": [
+          {
+            "description": "Nintendo GameCube Console\nDOL-001 Black w/ Controller, Power, AV",
+            "quantity": "5",
+            "total_price": "399.95"
+          }
+        ],
+        "tax": "40",
+        "discount": null,
+        "total": "439.95",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GB3ZHGAS20083011657056",
+          "payment_method": "IBAN"
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 1.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 1.0,
+        "seller_address": 1.0,
+        "client_address": 0.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 0.0
+      },
+      "attempts": 1,
+      "input_tokens": 1498,
+      "output_tokens": 290,
+      "latency_s": 19.85451150004519
+    },
+    {
+      "id": "batch1-0458",
+      "truth": {
+        "invoice_number": "31311902",
+        "invoice_date": "2017-06-04",
+        "due_date": null,
+        "seller": {
+          "name": "Hodges, Porter and Bass",
+          "address": "80694 Black Corners\nSouth Sean, VA 48650"
+        },
+        "client": {
+          "name": "Young, Rosales and Graham",
+          "address": "0004 Elizabeth Fall\nBrianfort, HI 90540"
+        },
+        "items": [
+          {
+            "description": "Wine spoon",
+            "quantity": "5.00",
+            "total_price": "27.50"
+          },
+          {
+            "description": "Black Pug wine holder",
+            "quantity": "5.00",
+            "total_price": "71.23"
+          },
+          {
+            "description": "Vintage Crystal Red Wine Glasses NOS West Germany 1983 6 10 ounce elegant stems",
+            "quantity": "2.00",
+            "total_price": "77.99"
+          },
+          {
+            "description": "mDesign Metal Wine Rack Storage Organizer, 6 Bottles - Chrome",
+            "quantity": "5.00",
+            "total_price": "126.44"
+          },
+          {
+            "description": "Pier 1 Multi-color Cordial Liqueur Wine Glasses Set of 4",
+            "quantity": "1.00",
+            "total_price": "33.00"
+          },
+          {
+            "description": "3 Ikea Stainless Steel 4-bottle Wine Rack 300.557.60 - great condition gift it!",
+            "quantity": "4.00",
+            "total_price": "110.00"
+          },
+          {
+            "description": "Wine Glass Hanging Metal Wine Cup Rack Bar Double Stemware Glass Bottle Goblet",
+            "quantity": "1.00",
+            "total_price": "21.01"
+          }
+        ],
+        "tax": "42.47",
+        "discount": null,
+        "total": "467.17",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GB85GKTK69985416223788",
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "31311902",
+        "invoice_date": "2017-04-06",
+        "due_date": null,
+        "seller": {
+          "name": "Hodges, Porter and Bass",
+          "address": "80694 Black Corners\nSouth Sean, VA 48650"
+        },
+        "client": {
+          "name": "Young, Rosales and Graham",
+          "address": "0004 Elizabeth Fall\nBrianfort, HI 90540"
+        },
+        "items": [
+          {
+            "description": "Wine spoon",
+            "quantity": "5",
+            "total_price": "27.5"
+          },
+          {
+            "description": "Black Pug wine holder",
+            "quantity": "5",
+            "total_price": "71.23"
+          },
+          {
+            "description": "Vintage Crystal Red Wine Glasses NOS West Germany 1983 6 10 ounce elegant stems",
+            "quantity": "2",
+            "total_price": "77.99"
+          },
+          {
+            "description": "mDesign Metal Wine Rack Storage Organizer, 6 Bottles Chrome",
+            "quantity": "5",
+            "total_price": "126.44"
+          },
+          {
+            "description": "Pier 1 Multi-color Cordial Liqueur Wine Glasses Set of 4",
+            "quantity": "1",
+            "total_price": "33"
+          },
+          {
+            "description": "Ikea Stainless Steel 4-bottle Wine Rack 300.557.60 great condition gift it!",
+            "quantity": "4",
+            "total_price": "110"
+          },
+          {
+            "description": "Wine Glass Hanging Metal Wine Cup Rack Bar Double Stemware Glass Bottle Goblet",
+            "quantity": "1",
+            "total_price": "21.01"
+          }
+        ],
+        "tax": "42.47",
+        "discount": null,
+        "total": "467.17",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GB8SGKTK69985416223788",
+          "payment_method": null
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 0.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 1.0,
+        "seller_address": 1.0,
+        "client_address": 1.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 1.0
+      },
+      "attempts": 1,
+      "input_tokens": 1762,
+      "output_tokens": 586,
+      "latency_s": 20.33894639997743
+    },
+    {
+      "id": "batch1-0286",
+      "truth": {
+        "invoice_number": "46460686",
+        "invoice_date": "2017-12-23",
+        "due_date": null,
+        "seller": {
+          "name": "Barnes, Parks and Jenkins",
+          "address": "1634 David Tunnel\nLake Travis, OH 97947"
+        },
+        "client": {
+          "name": "Caldwell, Whitehead and Schwartz",
+          "address": "976 Andrea Summit Suite 169\nJasonburgh, IL 72754"
+        },
+        "items": [
+          {
+            "description": "7x10 Diamond Geometric Rugs Contemporary Black Color Large Mat Dhurrie Carpet",
+            "quantity": "5.00",
+            "total_price": "1925.00"
+          },
+          {
+            "description": "YILONG 4'x6' Traditional Handmade Carpet Parlor Home Hand Knotted Silk Rugs 084B",
+            "quantity": "4.00",
+            "total_price": "15840.00"
+          },
+          {
+            "description": "War Horse Series Small Large Long Floor Carpet Area Rugs Various Size Soft Rug",
+            "quantity": "1.00",
+            "total_price": "39.93"
+          },
+          {
+            "description": "Deluxe Soft Faux Sheepskin Shaggy Area Floor Rugs Kids Play Carpet",
+            "quantity": "3.00",
+            "total_price": "46.27"
+          },
+          {
+            "description": "YILONG 1.2x1.7' 300L Handmade Tree of Life Silk Carpet Home Tapestry LH693A",
+            "quantity": "3.00",
+            "total_price": "620.40"
+          }
+        ],
+        "tax": "1679.24",
+        "discount": null,
+        "total": "18471.60",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GB81KEXX59335879906444",
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "46460686",
+        "invoice_date": "2017-12-23",
+        "due_date": null,
+        "seller": {
+          "name": "Barnes, Parks and Jenkins",
+          "address": "1634 David Tunnel\nSuite 169\nLake Travis, OH 97947"
+        },
+        "client": {
+          "name": "Caldwell, Whitehead and Schwartz",
+          "address": "976 Andrea Summit\nJasonburgh, IL 72754"
+        },
+        "items": [
+          {
+            "description": "7xlO Diamond Geometric Rugs",
+            "quantity": "5",
+            "total_price": "1750"
+          },
+          {
+            "description": "Contemporary Black Color Large Mat Dhurrie Carpet 2 YILONG 4'x6' Traditional Handmade Carpet Parlor Home Hand Knotted Silk Rugs 084B",
+            "quantity": "4",
+            "total_price": "14400"
+          },
+          {
+            "description": "3 War Horse Series Small Large Long Floor Carpet Area Rugs Various Size Soft Rug Deluxe Soft Faux Sheepskin",
+            "quantity": "1",
+            "total_price": "36.3"
+          },
+          {
+            "description": "Shaggy Area Floor Rugs Kids Carpet 5 YILONG 1.2x1.7 300L Handmade Tree of Life Silk Carpet Home Tapestry LH693A",
+            "quantity": "3",
+            "total_price": "42.06"
+          },
+          {
+            "description": "Shaggy Area Floor Rugs Kids Carpet 5 YILONG 1.2x1.7 300L Handmade Tree of Life Silk Carpet Home Tapestry LH693A (Duplicate/Split check)",
+            "quantity": "3",
+            "total_price": "564"
+          }
+        ],
+        "tax": "1679.24",
+        "discount": null,
+        "total": "18471.6",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GB8IKEXX59335879906444",
+          "payment_method": "IBAN"
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 1.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 1.0,
+        "seller_address": 0.0,
+        "client_address": 0.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 0.0
+      },
+      "attempts": 1,
+      "input_tokens": 1747,
+      "output_tokens": 572,
+      "latency_s": 20.344213199976366
+    },
+    {
+      "id": "batch1-0210",
+      "truth": {
+        "invoice_number": "46920651",
+        "invoice_date": "2015-11-15",
+        "due_date": null,
+        "seller": {
+          "name": "Powell Ltd",
+          "address": "008 Gallagher Unions\nSouth Brettton, FL 39360"
+        },
+        "client": {
+          "name": "Clark, Brown and Jones",
+          "address": "252 Courtney Motorway\nNorth Laurie, DC 43805"
+        },
+        "items": [
+          {
+            "description": "NEW 6 Pcs Rabbit Wine Opener Set With Accessories Tools Gift Box #A16",
+            "quantity": "4.00",
+            "total_price": "79.80"
+          },
+          {
+            "description": "Alcoholmeter Alcohol Meter Wine 0-100%+Thermometer Set Bar Tools Vintage Tester",
+            "quantity": "3.00",
+            "total_price": "42.24"
+          },
+          {
+            "description": "Vintage Metal Art Sculpture Carving Chef Wine Bottle Holder and Display Tin Chef",
+            "quantity": "4.00",
+            "total_price": "103.92"
+          },
+          {
+            "description": "Grand Reserve Wine Bottle Opener, Bar Stand, Table Top Cork Puller",
+            "quantity": "2.00",
+            "total_price": "79.98"
+          },
+          {
+            "description": "Wine Opener Accessories Gift Tools Set with Waiters Corkscrew Opener 5 Piece^",
+            "quantity": "1.00",
+            "total_price": "11.71"
+          },
+          {
+            "description": "(2) stacking Metal 8 Wine bottle holder Storage Rack, 8 bottles counter Display",
+            "quantity": "1.00",
+            "total_price": "16.99"
+          },
+          {
+            "description": "HOME ESSENTIALS GRADIENT STEMLESS WINE GLASSES SET OF 4 20 FL OZ (591 ml) NEW",
+            "quantity": "4.00",
+            "total_price": "51.96"
+          }
+        ],
+        "tax": "38.66",
+        "discount": null,
+        "total": "386.60",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GB71AYTX61593300702772",
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "46920651",
+        "invoice_date": "2015-11-15",
+        "due_date": null,
+        "seller": {
+          "name": "Powell Ltd",
+          "address": "008 Gallagher Unions\nSouth Brettton, FL 39360"
+        },
+        "client": {
+          "name": "Clark, Brown and Jones",
+          "address": "252 Courtney Motorway\nNorth Laurie, DC 43805"
+        },
+        "items": [
+          {
+            "description": "NEW 6 Pcs Rabbit Wine Opener Set With Accessories Tools Gift Box #A16",
+            "quantity": "4",
+            "total_price": "79.8"
+          },
+          {
+            "description": "2 Alcoholmeter Alcohol Meter Wine 0-100%+Thermometer Set Bar Tools Vintage Tester",
+            "quantity": "3",
+            "total_price": "42.24"
+          },
+          {
+            "description": "3 Vintage Metal Art Sculpture Carving Chef Wine Bottle Holder and Display Tin Chef Grand Reserve Wine Bottle Opener, Bar Stand, Table Top Cork Puller",
+            "quantity": "4",
+            "total_price": "103.92"
+          },
+          {
+            "description": "5 Wine Opener Accessories Gift Tools Set with Waiters Corkscrew Opener 5 Piece",
+            "quantity": "2",
+            "total_price": "79.98"
+          },
+          {
+            "description": "6 (2) stacking Metal 8 Wine bottle holder Storage Rack, 8 bottles counter Display",
+            "quantity": "1",
+            "total_price": "11.71"
+          },
+          {
+            "description": "HOME ESSENTIALS GRADIENT STEMLESS WINE GLASSES SET OF 4 20 FL OZ (591 ml)",
+            "quantity": "1",
+            "total_price": "16.99"
+          }
+        ],
+        "tax": "38.66",
+        "discount": null,
+        "total": "425.26",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 1.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 1.0,
+        "seller_address": 1.0,
+        "client_address": 1.0,
+        "tax": 1.0,
+        "total": 0.0,
+        "items_count": 0.0,
+        "items_total_price_f1": 0.923076923076923
+      },
+      "attempts": 1,
+      "input_tokens": 1788,
+      "output_tokens": 561,
+      "latency_s": 20.384087300044484
+    },
+    {
+      "id": "batch1-1461",
+      "truth": {
+        "invoice_number": "85265380",
+        "invoice_date": "2013-05-14",
+        "due_date": null,
+        "seller": {
+          "name": "Johnson LLC",
+          "address": "8687 Franklin Plaza\nNew Andreaport, OH 13780"
+        },
+        "client": {
+          "name": "Hebert Ltd",
+          "address": "74511 Washington Wells Suite 836\nFloresberg, PA 25369"
+        },
+        "items": [
+          {
+            "description": "SONY Playstation2 Console SCPH-39000 \" Aqua Color \" / TESTED 11181",
+            "quantity": "3.00",
+            "total_price": "148.50"
+          },
+          {
+            "description": "Nintendo 64 Charcoal Grey Console With Original Cables controller NFL game day",
+            "quantity": "2.00",
+            "total_price": "187.00"
+          },
+          {
+            "description": "Nintendo DSOriginal NTR-001 Console - Camouflage - Tested Works",
+            "quantity": "3.00",
+            "total_price": "3.27"
+          },
+          {
+            "description": "Ex+ PlayStation PS Vita console PCH-1000AB04 PCH-1000 Sapphire Blue 4GB 001904",
+            "quantity": "3.00",
+            "total_price": "494.93"
+          }
+        ],
+        "tax": "75.79",
+        "discount": null,
+        "total": "833.70",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "85265380",
+        "invoice_date": "2013-05-14",
+        "due_date": null,
+        "seller": {
+          "name": "Johnson LLC",
+          "address": "8687 Franklin Plaza Suite 836 New Andreaport, OH 13780"
+        },
+        "client": {
+          "name": "Hebert Ltd",
+          "address": "74511 Washington Wells Floresberg, PA 25369"
+        },
+        "items": [
+          {
+            "description": "SONY Playstation2 Console SCPH-39000 Aqua Color TESTED 11181",
+            "quantity": "3",
+            "total_price": "135"
+          },
+          {
+            "description": "Nintendo 64 Charcoal Grey Console With Original Cables controller NFL game",
+            "quantity": "2",
+            "total_price": "170"
+          },
+          {
+            "description": "Nintendo DSOriginal NTR-001 Console Camouflage Tested Works Ex+",
+            "quantity": "3",
+            "total_price": "2.97"
+          },
+          {
+            "description": "PlayStation PS Vita console PCH-1OOOABO4 PCH-1OO0 Sapphire Blue 4GB 001904",
+            "quantity": "3",
+            "total_price": "449.94"
+          }
+        ],
+        "tax": "75.79",
+        "discount": null,
+        "total": "833.7",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GBIOIAZP76982749241517",
+          "payment_method": "IBAN"
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 1.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 1.0,
+        "seller_address": 0.0,
+        "client_address": 0.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 0.0
+      },
+      "attempts": 1,
+      "input_tokens": 1659,
+      "output_tokens": 460,
+      "latency_s": 20.10351320001064
+    },
+    {
+      "id": "batch1-1192",
+      "truth": {
+        "invoice_number": "56414170",
+        "invoice_date": "2016-12-17",
+        "due_date": null,
+        "seller": {
+          "name": "Espinoza Group",
+          "address": "81477 April Extensions\nDebraborough, RI 59743"
+        },
+        "client": {
+          "name": "Rice-Ruiz",
+          "address": "903 Rowe Parks\nCarrieburgh, AR 83973"
+        },
+        "items": [
+          {
+            "description": "R&M; RICHARDS WOMAN'S BLUE PRINT LONG DRESS WITH SHRUG JACKET SIZE 18W NWT",
+            "quantity": "5.00",
+            "total_price": "164.94"
+          },
+          {
+            "description": "Speechless Green Brown White Psychedelic Sleeveless Dress Size Large",
+            "quantity": "5.00",
+            "total_price": "38.50"
+          },
+          {
+            "description": "Matilda Jane Womans Lets Go Together Black Knit Dress Size M Medium NWT",
+            "quantity": "1.00",
+            "total_price": "21.56"
+          },
+          {
+            "description": "14 Colors Women Spaghetti Strap Bodycon Mini Dress Sexy Party Club Wear Dresses",
+            "quantity": "3.00",
+            "total_price": "15.54"
+          },
+          {
+            "description": "Zara black dress in Small",
+            "quantity": "2.00",
+            "total_price": "55.00"
+          }
+        ],
+        "tax": "26.87",
+        "discount": null,
+        "total": "295.55",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "56414170",
+        "invoice_date": "2016-12-17",
+        "due_date": null,
+        "seller": {
+          "name": "Espinoza Group",
+          "address": "81477 April Extensions\nDebraborough, RI 59743"
+        },
+        "client": {
+          "name": "Rice-Ruiz",
+          "address": "903 Rowe Parks\nCarrieburgh, AR 83973"
+        },
+        "items": [
+          {
+            "description": "R&M RICHARDS WOMAN'S BLUE PRINT LONG DRESS WITH SHRUG JACKET SIZE 18W NWT",
+            "quantity": "5",
+            "total_price": "164.94"
+          },
+          {
+            "description": "Speechless Green Brown White Psychedelic Sleeveless Dress Size Large",
+            "quantity": "5",
+            "total_price": "38.5"
+          },
+          {
+            "description": "Matilda Jane Womans Lets Go Together Black Knit Dress Size M Medium NWT",
+            "quantity": "1",
+            "total_price": "21.56"
+          },
+          {
+            "description": "14 Colors Women Spaghetti Strap Bodycon Mini Dress Sexy Party Club Wear Dresses",
+            "quantity": "3",
+            "total_price": "15.54"
+          },
+          {
+            "description": "Zara black dress in Small",
+            "quantity": "2",
+            "total_price": "55"
+          }
+        ],
+        "tax": "26.87",
+        "discount": null,
+        "total": "295.55",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 1.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 1.0,
+        "seller_address": 1.0,
+        "client_address": 1.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 1.0
+      },
+      "attempts": 1,
+      "input_tokens": 1677,
+      "output_tokens": 472,
+      "latency_s": 19.93200859997887
+    },
+    {
+      "id": "batch1-0179",
+      "truth": {
+        "invoice_number": "90042261",
+        "invoice_date": "2012-05-29",
+        "due_date": null,
+        "seller": {
+          "name": "Weiss PLC",
+          "address": "PSC 8498, Box 1275\nAPO AA 06264"
+        },
+        "client": {
+          "name": "Garcia, Bates and Romero",
+          "address": "752 Davis Villages\nChavezborough, GA 28510"
+        },
+        "items": [
+          {
+            "description": "SCOTT MCCINTOCK SIZE 12 BLACK PARTY DRESS WITH SPARKLIND TOP",
+            "quantity": "4.00",
+            "total_price": "110.00"
+          },
+          {
+            "description": "fire los angeles dress Medium",
+            "quantity": "3.00",
+            "total_price": "21.45"
+          },
+          {
+            "description": "Lily Pulitzer Beach Fit & Flare Dress 8 New",
+            "quantity": "3.00",
+            "total_price": "224.40"
+          },
+          {
+            "description": "Caslon Blue White Sleeveless Belted Ruffle Rayon Dress Sz L",
+            "quantity": "2.00",
+            "total_price": "10.98"
+          },
+          {
+            "description": "LuLaRoe Nicole Dress Size Large 26",
+            "quantity": "1.00",
+            "total_price": "2.19"
+          },
+          {
+            "description": "Jams World Hawaiian Dress Rayon sz.L",
+            "quantity": "5.00",
+            "total_price": "357.50"
+          }
+        ],
+        "tax": "66.05",
+        "discount": null,
+        "total": "726.52",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "90042261",
+        "invoice_date": "2012-05-29",
+        "due_date": null,
+        "seller": {
+          "name": "Weiss PLC",
+          "address": "8498, Box 1275, 752 Davis Villages, APO AA 06264"
+        },
+        "client": {
+          "name": "Garcia, Bates and Romero PSC",
+          "address": "Chavezborough, GA 28510"
+        },
+        "items": [
+          {
+            "description": "SCOTT McCINTOCK SIZE 12 BLACK PARTY DRESS WITH SPARKLIND TOP",
+            "quantity": "4",
+            "total_price": "100"
+          },
+          {
+            "description": "2 fire los angeles dress Medium",
+            "quantity": "3",
+            "total_price": "19.5"
+          },
+          {
+            "description": "3 Lily Pulitzer Beach Fit & Flare Dress",
+            "quantity": "3",
+            "total_price": "204"
+          },
+          {
+            "description": "8 New Caslon Blue White Sleeveless Belted Ruffle Rayon Dress Sz L",
+            "quantity": "2",
+            "total_price": "9.98"
+          },
+          {
+            "description": "5 LuLaRoe Nicole Dress Size Large",
+            "quantity": "1",
+            "total_price": "1.99"
+          },
+          {
+            "description": "26 Jams World Hawaiian Dress Rayon SZ.L",
+            "quantity": "5",
+            "total_price": "325"
+          }
+        ],
+        "tax": "66.05",
+        "discount": null,
+        "total": "726.52",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": "IBAN: GBZZHMQE28642304746187"
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 1.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 0.0,
+        "seller_address": 0.0,
+        "client_address": 0.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 0.0
+      },
+      "attempts": 1,
+      "input_tokens": 1695,
+      "output_tokens": 520,
+      "latency_s": 19.990989799960516
+    },
+    {
+      "id": "batch1-1285",
+      "truth": {
+        "invoice_number": "36526167",
+        "invoice_date": "2013-01-05",
+        "due_date": null,
+        "seller": {
+          "name": "Roy and Sons",
+          "address": "9089 Gallegos Road\nNew Josetown, KS 56485"
+        },
+        "client": {
+          "name": "Mahoney, Bird and Gonzalez",
+          "address": "46369 Patton Stravenue Apt. 576\nLake Jonathanstad, AR 10360"
+        },
+        "items": [
+          {
+            "description": "Lotto Youth Boys Fuerzapura L500 Jr Soccer Cleats Size 1.5 Black Yellow N1385",
+            "quantity": "1.00",
+            "total_price": "21.99"
+          },
+          {
+            "description": "Kid's Unicorn Sunglasses Girls Rainbow Mythical Fashion Shades",
+            "quantity": "5.00",
+            "total_price": "54.73"
+          },
+          {
+            "description": "Nike Oncore High Jr 6.0 (Kids) Size 4Y Black, Red, White",
+            "quantity": "1.00",
+            "total_price": "27.50"
+          },
+          {
+            "description": "Joma Boys Youth Super Copa 102 Soccer Cleats 2.5 White Yellow Blue Futbol NEW",
+            "quantity": "2.00",
+            "total_price": "43.98"
+          }
+        ],
+        "tax": "13.47",
+        "discount": null,
+        "total": "148.19",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "36526167",
+        "invoice_date": "2013-05-01",
+        "due_date": null,
+        "seller": {
+          "name": "and Sons",
+          "address": "9089 Gallegos Road\nApt: 576\nLake Jonathanstad, AR 10360"
+        },
+        "client": {
+          "name": "Mahoney, Bird and Gonzalez",
+          "address": "46369 Patton Stravenue\nNew Josetown, KS 56485"
+        },
+        "items": [
+          {
+            "description": "Lotto Youth Boys Fuerzapura LSOO Jr Soccer Cleats Size 1.5 Black Yellow N1385",
+            "quantity": "1",
+            "total_price": "19.99"
+          },
+          {
+            "description": "Kid's Unicorn Sunglasses Girls Rainbow Mythical Fashion Shades",
+            "quantity": "5",
+            "total_price": "49.75"
+          },
+          {
+            "description": "Nike Oncore High Jr 6.0 (Kids) Size 4Y Black, Red, White",
+            "quantity": "1",
+            "total_price": "25"
+          },
+          {
+            "description": "Joma Boys Youth Super Copa 102 Soccer Cleats 2.5 White Yellow Blue Futbol NEW",
+            "quantity": "2",
+            "total_price": "39.98"
+          }
+        ],
+        "tax": "13.47",
+        "discount": null,
+        "total": "148.19",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GB66KXUU30333153690584",
+          "payment_method": "IBAN"
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 0.0,
+        "due_date": 1.0,
+        "seller_name": 0.0,
+        "client_name": 1.0,
+        "seller_address": 0.0,
+        "client_address": 0.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 0.0
+      },
+      "attempts": 1,
+      "input_tokens": 1660,
+      "output_tokens": 474,
+      "latency_s": 20.025265599950217
+    },
+    {
+      "id": "batch1-0940",
+      "truth": {
+        "invoice_number": "49458748",
+        "invoice_date": "2019-03-08",
+        "due_date": null,
+        "seller": {
+          "name": "Cameron, Palmer and Martin",
+          "address": "702 Caitlin Burg\nEast Tammyville, MA 19188"
+        },
+        "client": {
+          "name": "Martin-Flores",
+          "address": "817 Raymond Rue Apt. 639\nSouth Kevintown, TX 69544"
+        },
+        "items": [
+          {
+            "description": "Halloween Skeleton Hand Stemless Single Wine Glass Black with Silver Zinc Alloy",
+            "quantity": "1.00",
+            "total_price": "27.49"
+          },
+          {
+            "description": "Lolita Hand Painted Christmas Wine Glass - Gingerbread Wonderland Rare",
+            "quantity": "5.00",
+            "total_price": "1044.95"
+          },
+          {
+            "description": "The Original Rednek Vintage Wine Glass Limited Edition 16 oz Green by Carson NIB",
+            "quantity": "5.00",
+            "total_price": "71.23"
+          }
+        ],
+        "tax": "103.97",
+        "discount": null,
+        "total": "1143.66",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "49458748",
+        "invoice_date": "2019-08-03",
+        "due_date": null,
+        "seller": {
+          "name": "Cameron, Palmer and Martin",
+          "address": "702 Caitlin Burg, East Tammyville, MA 19188"
+        },
+        "client": {
+          "name": "Martin-Flores",
+          "address": "817 Raymond Rue, Apt: 639, South Kevintown, TX 69544"
+        },
+        "items": [
+          {
+            "description": "Halloween Skeleton Hand",
+            "quantity": "1",
+            "total_price": "27.49"
+          },
+          {
+            "description": "Stemless Single Wine Glass Black with Silver Zinc Alloy Lolita Hand Painted Christmas Wine Glass Gingerbread Wonderland Rare",
+            "quantity": "5",
+            "total_price": "1044.95"
+          },
+          {
+            "description": "The Original Rednek Vintage Wine Glass Limited Edition 16 0z Green by Carson NIB",
+            "quantity": "5",
+            "total_price": "71.23"
+          }
+        ],
+        "tax": "103.97",
+        "discount": null,
+        "total": "1143.66",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GB4ILKKU72255873200490",
+          "payment_method": "IBAN"
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 0.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 1.0,
+        "seller_address": 1.0,
+        "client_address": 1.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 1.0
+      },
+      "attempts": 1,
+      "input_tokens": 1607,
+      "output_tokens": 398,
+      "latency_s": 19.838997899962123
+    },
+    {
+      "id": "batch1-0066",
+      "truth": {
+        "invoice_number": "77668740",
+        "invoice_date": "2016-01-02",
+        "due_date": null,
+        "seller": {
+          "name": "Ryan, Garcia and Gregory",
+          "address": "297 Allen Mills\nPort John, AK 02752"
+        },
+        "client": {
+          "name": "Hopkins, Gonzales and Mccarthy",
+          "address": "3206 Adam Cliffs Apt. 677\nSouth Monicaborough, MD 87314"
+        },
+        "items": [
+          {
+            "description": "LuLaRoe Nicole Dress Size\nMedium 11",
+            "quantity": "1.00",
+            "total_price": "2.19"
+          }
+        ],
+        "tax": "0.20",
+        "discount": null,
+        "total": "1.99",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "77668740",
+        "invoice_date": "2016-02-01",
+        "due_date": null,
+        "seller": {
+          "name": "Ryan, Garcia and Gregory",
+          "address": "297 Allen Mills\nApt: 677\nPort John, AK 02752"
+        },
+        "client": {
+          "name": "Hopkins, Gonzales and Mccarthy",
+          "address": "3206 Adam Cliffs\nSouth Monicaborough, MD 87314"
+        },
+        "items": [
+          {
+            "description": "LuLaRoe Nicole Dress Size Medium",
+            "quantity": "1",
+            "total_price": "1.99"
+          }
+        ],
+        "tax": "0.2",
+        "discount": null,
+        "total": "2.19",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GB6IPCVV90649839145503",
+          "payment_method": "IBAN"
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 0.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 1.0,
+        "seller_address": 0.0,
+        "client_address": 1.0,
+        "tax": 1.0,
+        "total": 0.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 0.0
+      },
+      "attempts": 1,
+      "input_tokens": 1490,
+      "output_tokens": 287,
+      "latency_s": 19.780748399964068
+    },
+    {
+      "id": "batch1-0062",
+      "truth": {
+        "invoice_number": "60665075",
+        "invoice_date": "2018-01-15",
+        "due_date": null,
+        "seller": {
+          "name": "Martin, Graham and Newman",
+          "address": "Unit 2502 Box 3674\nDPO AE 52512"
+        },
+        "client": {
+          "name": "Jennings, Baldwin and Collins",
+          "address": "792 Daniels Drive Apt. 384\nNew Laurenbury, VA 36605"
+        },
+        "items": [
+          {
+            "description": "Marble Top Side Table Tiger Eye Gem Marquetry Pietradura Garden Decor Arts H469",
+            "quantity": "2.00",
+            "total_price": "751.26"
+          },
+          {
+            "description": "7'x4' Buy Marble Dining Table With Black Top Marquetry Inlay Hallway Decor E944",
+            "quantity": "3.00",
+            "total_price": "48579.56"
+          },
+          {
+            "description": "18\"x18\" White Hand Curved Top Coffee Table Inlay Decorative Gift For Her Wedding",
+            "quantity": "5.00",
+            "total_price": "2613.71"
+          },
+          {
+            "description": "15\"x15\" White Marble Coffee Custom Table Pauashell Pietradura Inlay Floral D\u00e9cor",
+            "quantity": "3.00",
+            "total_price": "2260.50"
+          },
+          {
+            "description": "48 Inches Marble Reception Table Top Inlay with Multi Color Stones Dinning Table",
+            "quantity": "2.00",
+            "total_price": "4783.35"
+          },
+          {
+            "description": "60 Inches Marble Dinning Table Top Inlay Work Lawn Table with Multi Color Stones",
+            "quantity": "4.00",
+            "total_price": "25326.40"
+          }
+        ],
+        "tax": "7664.98",
+        "discount": null,
+        "total": "84314.78",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "60665075",
+        "invoice_date": "2018-01-15",
+        "due_date": null,
+        "seller": {
+          "name": "Martin, Graham and Newman",
+          "address": "Unit 2502 Box 3674\nDPO AE 52512"
+        },
+        "client": {
+          "name": "Jennings, Baldwin and Collins",
+          "address": "792 Daniels Drive\nApt: 384\nNew Laurenbury, VA 36605"
+        },
+        "items": [
+          {
+            "description": "Marble Top Side Table Tiger Eye Gem Marquetry Pietradura Garden Decor Arts H469",
+            "quantity": "2",
+            "total_price": "751.26"
+          },
+          {
+            "description": "7'x4' Buy Marble Dining Table With Black Top Marquetry Hallway Decor E944",
+            "quantity": "3",
+            "total_price": "48579.56"
+          },
+          {
+            "description": "18\"x18\" White Hand Curved Coffee Table Inlay Decorative Gift For Her Wedding",
+            "quantity": "5",
+            "total_price": "2613.71"
+          },
+          {
+            "description": "15\"xl5\" White Marble Coffee Custom Table Pauashell Pietradura Floral Decor",
+            "quantity": "3",
+            "total_price": "2260.5"
+          },
+          {
+            "description": "48 Inches Marble Reception Table Top Inlay with Multi Color Stones Dinning Table",
+            "quantity": "2",
+            "total_price": "4783.35"
+          },
+          {
+            "description": "60 Inches Marble Dinning Table Top Inlay Work Lawn Table with Multi Color Stones",
+            "quantity": "4",
+            "total_price": "25326.4"
+          }
+        ],
+        "tax": "7664.98",
+        "discount": null,
+        "total": "84314.78",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 1.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 1.0,
+        "seller_address": 1.0,
+        "client_address": 1.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 1.0
+      },
+      "attempts": 1,
+      "input_tokens": 1832,
+      "output_tokens": 572,
+      "latency_s": 19.955207899969537
+    },
+    {
+      "id": "batch1-0192",
+      "truth": {
+        "invoice_number": "50846623",
+        "invoice_date": "2016-01-30",
+        "due_date": null,
+        "seller": {
+          "name": "Hood, Andrade and Kim",
+          "address": "718 Scott Garden Suite 242\nJeffreyfort, WV 11633"
+        },
+        "client": {
+          "name": "Browning Ltd",
+          "address": "0907 Lewis Centers Apt. 160\nLake Jessica, NV 38156"
+        },
+        "items": [
+          {
+            "description": "Sony PlayStation 3 12 GB\nCharcoal Black Console (Used)",
+            "quantity": "1.00",
+            "total_price": "120.99"
+          }
+        ],
+        "tax": "11.00",
+        "discount": null,
+        "total": "120.99",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "50846623",
+        "invoice_date": "2016-01-30",
+        "due_date": null,
+        "seller": {
+          "name": "Hood, Andrade and Kim",
+          "address": "718 Scott Garden Suite 242\n0907 Lewis Centers Apt: 160\nJeffreyfort, WV 11633"
+        },
+        "client": {
+          "name": "Browning Ltd",
+          "address": "Lake Jessica, NV 38156"
+        },
+        "items": [
+          {
+            "description": "Sony PlayStation 3 12 GB Charcoal Black Console (Used)",
+            "quantity": "1",
+            "total_price": "109.99"
+          }
+        ],
+        "tax": "11",
+        "discount": null,
+        "total": "120.99",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GBZZQPXT15450103985559",
+          "payment_method": "IBAN"
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 1.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 1.0,
+        "seller_address": 0.0,
+        "client_address": 0.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 0.0
+      },
+      "attempts": 1,
+      "input_tokens": 1506,
+      "output_tokens": 294,
+      "latency_s": 19.591123999969568
+    },
+    {
+      "id": "batch1-0448",
+      "truth": {
+        "invoice_number": "40217081",
+        "invoice_date": "2014-09-15",
+        "due_date": null,
+        "seller": {
+          "name": "Stone PLC",
+          "address": "USS Brown\nFPO AP 41037"
+        },
+        "client": {
+          "name": "Allen Inc",
+          "address": "1995 Luis Gardens\nHickmanmouth, CA 99366"
+        },
+        "items": [
+          {
+            "description": "Christmas Dress Grace Karin\nSleeveless Christmas dress Red\nBlack size Large",
+            "quantity": "3.00",
+            "total_price": "32.97"
+          },
+          {
+            "description": "Matilda Jane Women's Light\nRising High Low Green Floral\nDress Size L Pockets",
+            "quantity": "4.00",
+            "total_price": "220.00"
+          },
+          {
+            "description": "Lands End Womens 3/4 Sleeve\nDress Plus 3X Navy Blue Floral\nCotton Knit 482038",
+            "quantity": "5.00",
+            "total_price": "116.77"
+          },
+          {
+            "description": "fire los angeles dress Medium",
+            "quantity": "2.00",
+            "total_price": "14.30"
+          },
+          {
+            "description": "Burent Orange Long Dress With\nBeads SUE WONG SIZE 2",
+            "quantity": "4.00",
+            "total_price": "330.00"
+          }
+        ],
+        "tax": "64.91",
+        "discount": null,
+        "total": "714.03",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "40217081",
+        "invoice_date": "2014-09-15",
+        "due_date": null,
+        "seller": {
+          "name": "Stone PLC",
+          "address": "1995 Luis Gardens\nHickmanmouth, CA 99366"
+        },
+        "client": {
+          "name": "Allen Inc",
+          "address": "USS Brown\nFPO AP 41037"
+        },
+        "items": [
+          {
+            "description": "Christmas Dress Grace Karin Sleeveless Christmas dress Red Black size Large",
+            "quantity": "3",
+            "total_price": "29.97"
+          },
+          {
+            "description": "Matilda Jane Women's Light Rising High Low Green Floral Dress Size L Pockets",
+            "quantity": "4",
+            "total_price": "200"
+          },
+          {
+            "description": "Lands End Womens 3/4 Sleeve Dress Plus 3X Navy Blue Floral Cotton Knit",
+            "quantity": "5",
+            "total_price": "106.15"
+          },
+          {
+            "description": "482038 fire los angeles dress Medium",
+            "quantity": "2",
+            "total_price": "13"
+          },
+          {
+            "description": "Burent Orange Long Dress With Beads SUE WONG SIZE 2",
+            "quantity": "4",
+            "total_price": "300"
+          }
+        ],
+        "tax": "64.91",
+        "discount": null,
+        "total": "714.03",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 1.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 1.0,
+        "seller_address": 0.0,
+        "client_address": 0.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 0.0
+      },
+      "attempts": 1,
+      "input_tokens": 1665,
+      "output_tokens": 458,
+      "latency_s": 20.329456300009042
+    },
+    {
+      "id": "batch1-0477",
+      "truth": {
+        "invoice_number": "65981953",
+        "invoice_date": "2020-05-14",
+        "due_date": null,
+        "seller": {
+          "name": "Horton LLC",
+          "address": "44374 Watkins Points\nNorriston, IL 77707"
+        },
+        "client": {
+          "name": "Jackson-Holland",
+          "address": "167 Howard Place Suite 420\nGordonville, NM 91832"
+        },
+        "items": [
+          {
+            "description": "iBUYPOWER Gaming Computer\nAMD Ryzen 3 3100, Radeon RX\n550, 240GB SSD, WiFi Ready",
+            "quantity": "1.00",
+            "total_price": "560.95"
+          },
+          {
+            "description": "Dell Desktop Computer PC Core\ni5 3.1GHz 8GB RAM 500GB HD\nWifi DVD Windows 10",
+            "quantity": "1.00",
+            "total_price": "137.45"
+          },
+          {
+            "description": "HP 8300 Slim Desktop Small\nComputer PC i5 3.2GHz 4GB\n500GB Windows 10 Pro WiFi",
+            "quantity": "3.00",
+            "total_price": "329.97"
+          }
+        ],
+        "tax": "93.49",
+        "discount": null,
+        "total": "1028.36",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "65981953",
+        "invoice_date": "2020-05-14",
+        "due_date": null,
+        "seller": {
+          "name": "Horton LLC",
+          "address": "44374 Watkins Points\nSuite 420\nNorriston, IL 77707"
+        },
+        "client": {
+          "name": "Jackson-Holland",
+          "address": "167 Howard Place\nGordonville, NM 91832"
+        },
+        "items": [
+          {
+            "description": "iBUYPOWER Gaming Computer AMD Ryzen 3 3100, Radeon RX 550, 240GB SSD, WiFi Ready",
+            "quantity": "1",
+            "total_price": "509.95"
+          },
+          {
+            "description": "Dell Desktop Computer PC Core i5 3.1GHz 8GB RAM 500GB HD Wifi DVD Windows 10",
+            "quantity": "1",
+            "total_price": "124.95"
+          },
+          {
+            "description": "HP 8300 Slim Desktop Small Computer PC i5 3.2GHz 4GB 5OOGB Windows 10 Pro WiFi",
+            "quantity": "3",
+            "total_price": "299.97"
+          }
+        ],
+        "tax": "93.49",
+        "discount": null,
+        "total": "1028.36",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": "IBAN: GB9OSKPB52785824368203"
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 1.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 1.0,
+        "seller_address": 0.0,
+        "client_address": 0.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 0.0
+      },
+      "attempts": 1,
+      "input_tokens": 1647,
+      "output_tokens": 446,
+      "latency_s": 20.153059200034477
+    },
+    {
+      "id": "batch1-1110",
+      "truth": {
+        "invoice_number": "10596025",
+        "invoice_date": "2020-12-31",
+        "due_date": null,
+        "seller": {
+          "name": "Hobbs, Bennett and Juarez",
+          "address": "91413 Kayla Tunnel\nMurraybury, MT 12050"
+        },
+        "client": {
+          "name": "Mendez, Carrillo and Bush",
+          "address": "2288 Amber Views\nWest Garytown, OK 51985"
+        },
+        "items": [
+          {
+            "description": "Sony PlayStation 3 PS3 Super Slim Black Console 20 GB *Tested* Console & Cables",
+            "quantity": "2.00",
+            "total_price": "219.89"
+          },
+          {
+            "description": "Microsoft Xbox One 1 - 500 GB Console - Black w/ Controller & Power Supply GOOD",
+            "quantity": "3.00",
+            "total_price": "577.50"
+          },
+          {
+            "description": "PS5- PlayStation 5 Console Disc Version **Confirmed PREORDER**",
+            "quantity": "2.00",
+            "total_price": "1804.00"
+          }
+        ],
+        "tax": "236.49",
+        "discount": null,
+        "total": "2601.39",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "10596025",
+        "invoice_date": "2020-12-31",
+        "due_date": null,
+        "seller": {
+          "name": "Hobbs, Bennett and Juarez",
+          "address": "91413 Kayla Tunnel\nMurraybury, MT 12050"
+        },
+        "client": {
+          "name": "Mendez, Carrillo and Bush",
+          "address": "2288 Amber Views\nWest Garytown, OK 51985"
+        },
+        "items": [
+          {
+            "description": "Sony PlayStation 3 PS3 Super Slim Black Console 20 GB *Tested* Console & Cables",
+            "quantity": "2",
+            "total_price": "199.9"
+          },
+          {
+            "description": "Microsoft Xbox One 500 GB Console Black w/ Controller & Power Supply GOOD",
+            "quantity": "3",
+            "total_price": "525"
+          },
+          {
+            "description": "PSS- PlayStation 5 Console Disc Version **Confirmed PREORDER**",
+            "quantity": "2",
+            "total_price": "1640"
+          }
+        ],
+        "tax": "236.49",
+        "discount": null,
+        "total": "2601.39",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GB29GQZZ52420126187838",
+          "payment_method": null
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 1.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 1.0,
+        "seller_address": 1.0,
+        "client_address": 1.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 0.0
+      },
+      "attempts": 1,
+      "input_tokens": 1625,
+      "output_tokens": 402,
+      "latency_s": 19.77851329999976
+    },
+    {
+      "id": "batch1-1308",
+      "truth": {
+        "invoice_number": "61067356",
+        "invoice_date": "2012-03-28",
+        "due_date": null,
+        "seller": {
+          "name": "Rasmussen Ltd",
+          "address": "161 Jessica Lakes Suite 498\nWest Trevor, TX 41808"
+        },
+        "client": {
+          "name": "King-Keller",
+          "address": "44023 Lawrence Glens Apt. 262\nJasonfort, IL 54189"
+        },
+        "items": [
+          {
+            "description": "INC International Concepts\nChildren Shoes nvyzc7, Black,\nSize Little Kid 2.5",
+            "quantity": "3.00",
+            "total_price": "293.40"
+          }
+        ],
+        "tax": "26.67",
+        "discount": null,
+        "total": "293.40",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GB38VKWT58756243592164",
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "61067356",
+        "invoice_date": "2012-03-28",
+        "due_date": null,
+        "seller": {
+          "name": "Rasmussen Ltd",
+          "address": "161 Jessica Lakes Suite 498\nWest Trevor, TX 41808"
+        },
+        "client": {
+          "name": "King-Keller",
+          "address": "44023 Lawrence Glens Apt: 262\nJasonfort, IL 54189"
+        },
+        "items": [
+          {
+            "description": "International Concepts Children Shoes nvyzc7_ Black; Size Little Kid 2.5",
+            "quantity": "3",
+            "total_price": "266.73"
+          }
+        ],
+        "tax": "26.67",
+        "discount": null,
+        "total": "293.4",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GB38VKWT58756243592164",
+          "payment_method": "IBAN"
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 1.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 1.0,
+        "seller_address": 1.0,
+        "client_address": 1.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 0.0
+      },
+      "attempts": 1,
+      "input_tokens": 1511,
+      "output_tokens": 300,
+      "latency_s": 20.091505200020038
+    },
+    {
+      "id": "batch1-0055",
+      "truth": {
+        "invoice_number": "17290430",
+        "invoice_date": "2013-05-27",
+        "due_date": null,
+        "seller": {
+          "name": "Hodge-Stokes",
+          "address": "405 Christensen Loop\nBrownbury, OH 52221"
+        },
+        "client": {
+          "name": "Hamilton Ltd",
+          "address": "9899 Bryan Springs\nClarkshire, AR 57184"
+        },
+        "items": [
+          {
+            "description": "Abstract Blue Gray Gradient Bedside Area Rugs Bedroom Decor Carpets Non-Slip Mat",
+            "quantity": "5.00",
+            "total_price": "203.39"
+          },
+          {
+            "description": "Yilong 5'x7.3' Hand Knotted Silk Rug Home Decor Traditional Raindrop Carpet 1549",
+            "quantity": "4.00",
+            "total_price": "12320.00"
+          },
+          {
+            "description": "Romantic Rose Flowers Area Rugs Kitchen Living Room Floor Mat Non-slip Carpets",
+            "quantity": "1.00",
+            "total_price": "14.71"
+          },
+          {
+            "description": "Checkered Gabbeh Kashkoli Oriental Area Rug Contemporary Hand-knotted 6x8 Carpet",
+            "quantity": "5.00",
+            "total_price": "2294.82"
+          }
+        ],
+        "tax": "1348.45",
+        "discount": null,
+        "total": "14832.92",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "17290430",
+        "invoice_date": "2013-05-27",
+        "due_date": null,
+        "seller": {
+          "name": "Hodge-Stokes",
+          "address": "405 Christensen Loop\nBrownbury, OH 52221"
+        },
+        "client": {
+          "name": "Hamilton Ltd",
+          "address": "9899 Bryan Springs\nClarkshire, AR 57184"
+        },
+        "items": [
+          {
+            "description": "Abstract Blue Gray Gradient 5,00 each 36,98 184,90 10% 203,39 Bedside Area Rugs Bedroom Decor Carpets Non-Slip Mat",
+            "quantity": "5",
+            "total_price": "184.9"
+          },
+          {
+            "description": "Yilong 5'x7.3' Hand Knotted Silk 4,00 each 2 800,00 11 200,00 10% 12 320,00 Rug Home Decor Traditional Raindrop Carpet 1549",
+            "quantity": "4",
+            "total_price": "11200"
+          },
+          {
+            "description": "Romantic Rose Flowers Area 1,00 each 13,37 13,37 10% 14,71 Rugs Kitchen Living Room Floor Mat Non-slip Carpets",
+            "quantity": "1",
+            "total_price": "13.37"
+          },
+          {
+            "description": "Checkered Gabbeh Kashkoli 5,00 each 417,24 2 086,20 10% 2 294,82 Oriental Area Rug Contemporary Hand-knotted 6x8 Carpet",
+            "quantity": "5",
+            "total_price": "2086.2"
+          }
+        ],
+        "tax": "1348.45",
+        "discount": null,
+        "total": "14832.92",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 1.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 1.0,
+        "seller_address": 1.0,
+        "client_address": 1.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 0.0
+      },
+      "attempts": 1,
+      "input_tokens": 1686,
+      "output_tokens": 577,
+      "latency_s": 20.09214789996622
+    },
+    {
+      "id": "batch1-1225",
+      "truth": {
+        "invoice_number": "22396736",
+        "invoice_date": "2012-03-09",
+        "due_date": null,
+        "seller": {
+          "name": "Carroll-Cardenas",
+          "address": "2948 Cheryl Wells\nScotthaven, WI 35189"
+        },
+        "client": {
+          "name": "Smith LLC",
+          "address": "612 Carrie Walk\nNorth Michaelview, IA 45666"
+        },
+        "items": [
+          {
+            "description": "CCNA 200-301 50 GB AUG 2020\nCisco Video/Official Books/Exam\nDumps/Licences",
+            "quantity": "5.00",
+            "total_price": "10.94"
+          },
+          {
+            "description": "Day Trading Joe Ross New Hard cover English edition",
+            "quantity": "2.00",
+            "total_price": "275.00"
+          }
+        ],
+        "tax": "26.00",
+        "discount": null,
+        "total": "285.95",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "22396736",
+        "invoice_date": "2012-09-03",
+        "due_date": null,
+        "seller": {
+          "name": "Carroll-Cardenas",
+          "address": "2948 Cheryl Wells\nScotthaven; WI 35189"
+        },
+        "client": {
+          "name": "Smith LLC",
+          "address": "612 Carrie Walk\nNorth Michaelview, IA 45666"
+        },
+        "items": [
+          {
+            "description": "CCNA 200-301 50 GB AUG 2020 Cisco Video/Official Books/Exam Dumps/Licences",
+            "quantity": "5",
+            "total_price": "9.95"
+          },
+          {
+            "description": "Day Trading Joe Ross Hard cover English edition",
+            "quantity": "2",
+            "total_price": "250"
+          }
+        ],
+        "tax": "26",
+        "discount": null,
+        "total": "285.95",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GBOZQERC75028391801456",
+          "payment_method": "IBAN"
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 0.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 1.0,
+        "seller_address": 1.0,
+        "client_address": 1.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 0.0
+      },
+      "attempts": 1,
+      "input_tokens": 1555,
+      "output_tokens": 345,
+      "latency_s": 20.087659100012388
+    },
+    {
+      "id": "batch1-0408",
+      "truth": {
+        "invoice_number": "28618390",
+        "invoice_date": "2014-08-09",
+        "due_date": null,
+        "seller": {
+          "name": "Vance Inc",
+          "address": "430 Perez Radial Apt. 467\nSouth Anthony, FL 10782"
+        },
+        "client": {
+          "name": "Brown, Smith and Blevins",
+          "address": "1897 Michele Key Apt. 753\nNew Samanthaville, WA 50514"
+        },
+        "items": [
+          {
+            "description": "The WORLD of ART Time Life Books CompleteSet of 24 + American Modern Art",
+            "quantity": "3.00",
+            "total_price": "165.00"
+          },
+          {
+            "description": "Little Women by Louisa May Alcott Illustrated Brand New Collectible Hardcover",
+            "quantity": "4.00",
+            "total_price": "64.99"
+          },
+          {
+            "description": "The Ultimate Guide to U.S. Army Survival: Skills, Tactics, and Techniques (Paper",
+            "quantity": "4.00",
+            "total_price": "98.43"
+          }
+        ],
+        "tax": "29.86",
+        "discount": null,
+        "total": "328.42",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "28618390",
+        "invoice_date": "2014-09-08",
+        "due_date": null,
+        "seller": {
+          "name": "Vance Inc",
+          "address": "430 Perez Radial Apt: 467 South Anthony, FL 10782"
+        },
+        "client": {
+          "name": "Brown, Smith and Blevins",
+          "address": "1897 Michele Apt: 753 New Samanthaville, WA 50514"
+        },
+        "items": [
+          {
+            "description": "The WORLD of ART Time Life Books~CompleteSet of 24 American Modern Art",
+            "quantity": "3",
+            "total_price": "150"
+          },
+          {
+            "description": "Little Women by Louisa Alcott Illustrated Brand Collectible Hardcover",
+            "quantity": "4",
+            "total_price": "59.08"
+          },
+          {
+            "description": "The Ultimate Guide to U.S. Army Survival: Skills, Tactics, and Techniques (Paper",
+            "quantity": "4",
+            "total_price": "89.48"
+          }
+        ],
+        "tax": "29.86",
+        "discount": null,
+        "total": "328.42",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GBOSTNVQ52119718006120",
+          "payment_method": "IBAN"
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 0.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 1.0,
+        "seller_address": 1.0,
+        "client_address": 1.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 0.0
+      },
+      "attempts": 1,
+      "input_tokens": 1607,
+      "output_tokens": 401,
+      "latency_s": 20.123288200004026
+    },
+    {
+      "id": "batch1-1406",
+      "truth": {
+        "invoice_number": "75658283",
+        "invoice_date": "2017-07-07",
+        "due_date": null,
+        "seller": {
+          "name": "Jacobs Group",
+          "address": "8337 Sharon Spring Apt. 452\nAngelatown, SC 95739"
+        },
+        "client": {
+          "name": "Robinson, Stephens and Bennett",
+          "address": "609 Hanson Flat\nSummersville, GA 49189"
+        },
+        "items": [
+          {
+            "description": "LL Bean HIGH TOP Black Canvas SNEAKER Shoes Kid's Boy's 6 M EXCL CND",
+            "quantity": "4.00",
+            "total_price": "74.76"
+          }
+        ],
+        "tax": "6.80",
+        "discount": null,
+        "total": "74.76",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GB07NDTS87131724772671",
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "75658283",
+        "invoice_date": "2017-07-07",
+        "due_date": null,
+        "seller": {
+          "name": "Jacobs Group",
+          "address": "8337 Sharon Spring Apt. 452\nAngelatown, SC 95739"
+        },
+        "client": {
+          "name": "Robinson, Stephens and Bennett",
+          "address": "609 Hanson Flat\nSummersville, GA 49189"
+        },
+        "items": [
+          {
+            "description": "LL Bean HIGH TOP Black Canvas SNEAKER Shoes Kid's Boy's 6 M EXCL CND",
+            "quantity": "4",
+            "total_price": "74.76"
+          }
+        ],
+        "tax": "6.8",
+        "discount": null,
+        "total": "74.76",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GBOZNDTS87131724772671",
+          "payment_method": "IBAN"
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 1.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 1.0,
+        "seller_address": 1.0,
+        "client_address": 1.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 1.0
+      },
+      "attempts": 1,
+      "input_tokens": 1502,
+      "output_tokens": 297,
+      "latency_s": 19.979710399988107
+    },
+    {
+      "id": "batch1-0935",
+      "truth": {
+        "invoice_number": "90172850",
+        "invoice_date": "2012-09-22",
+        "due_date": null,
+        "seller": {
+          "name": "Johnson, Johnson and Clark",
+          "address": "29584 Hannah Stravenue Apt. 564\nSouth Dylanfort, OK 01671"
+        },
+        "client": {
+          "name": "Morgan, Farmer and Cook",
+          "address": "596 Torres Junctions\nStephaniefurt, MI 93585"
+        },
+        "items": [
+          {
+            "description": "Experience by Martin Amis",
+            "quantity": "4.00",
+            "total_price": "19.56"
+          },
+          {
+            "description": "the invisible life of addie larue, EBOOK new original high quality, updated 2020",
+            "quantity": "4.00",
+            "total_price": "11.96"
+          },
+          {
+            "description": "Entertaining",
+            "quantity": "2.00",
+            "total_price": "8.98"
+          },
+          {
+            "description": "How to Repair Home Laundry Appliances",
+            "quantity": "2.00",
+            "total_price": "24.92"
+          }
+        ],
+        "tax": "6.54",
+        "discount": null,
+        "total": "71.96",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "90172850",
+        "invoice_date": "2012-09-22",
+        "due_date": null,
+        "seller": {
+          "name": "Johnson, Johnson and Clark",
+          "address": "29584 Hannah Stravenue Apt: 564 South Dylanfort; OK 01671"
+        },
+        "client": {
+          "name": "Morgan, Farmer and Cook",
+          "address": "596 Torres Junctions Stephaniefurt; MI 93585"
+        },
+        "items": [
+          {
+            "description": "Experience by Martin Amis",
+            "quantity": "4",
+            "total_price": "19.56"
+          },
+          {
+            "description": "the invisible life of addie larue, EBOOK new original high quality, updated 2020",
+            "quantity": "4",
+            "total_price": "11.96"
+          },
+          {
+            "description": "Entertaining",
+            "quantity": "2",
+            "total_price": "8.98"
+          },
+          {
+            "description": "How to Repair Home Laundry Appliances",
+            "quantity": "2",
+            "total_price": "24.92"
+          }
+        ],
+        "tax": "6.54",
+        "discount": null,
+        "total": "71.96",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GB6ZFBZA92019855588649",
+          "payment_method": null
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 1.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 1.0,
+        "seller_address": 1.0,
+        "client_address": 1.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 1.0
+      },
+      "attempts": 1,
+      "input_tokens": 1608,
+      "output_tokens": 417,
+      "latency_s": 19.724673499993514
+    },
+    {
+      "id": "batch1-0452",
+      "truth": {
+        "invoice_number": "77715322",
+        "invoice_date": "2013-08-23",
+        "due_date": null,
+        "seller": {
+          "name": "Pena-Boyd",
+          "address": "7048 Michael Ridge\nBethfurt, WV 92025"
+        },
+        "client": {
+          "name": "Branch-White",
+          "address": "51915 Kathryn Keys\nTimothyville, DE 87126"
+        },
+        "items": [
+          {
+            "description": "Lives of the Artists, Vol. 2",
+            "quantity": "4.00",
+            "total_price": "19.76"
+          },
+          {
+            "description": "Herbal Tarot Deck",
+            "quantity": "1.00",
+            "total_price": "19.78"
+          }
+        ],
+        "tax": "3.59",
+        "discount": null,
+        "total": "39.53",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "77715322",
+        "invoice_date": "2013-08-23",
+        "due_date": null,
+        "seller": {
+          "name": "Pena-Boyd",
+          "address": "7048 Michael Ridge\nBethfurt, WV 92025"
+        },
+        "client": {
+          "name": "Branch-White",
+          "address": "51915 Kathryn Keys\nTimothyville, DE 87126"
+        },
+        "items": [
+          {
+            "description": "Lives of the Artists, Vol. 2",
+            "quantity": "4",
+            "total_price": "17.96"
+          },
+          {
+            "description": "Herbal Tarot Deck",
+            "quantity": "1",
+            "total_price": "17.98"
+          }
+        ],
+        "tax": "3.59",
+        "discount": null,
+        "total": "39.53",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GB98HWVS80522515394628",
+          "payment_method": "IBAN"
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 1.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 1.0,
+        "seller_address": 1.0,
+        "client_address": 1.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 0.0
+      },
+      "attempts": 1,
+      "input_tokens": 1519,
+      "output_tokens": 320,
+      "latency_s": 19.602431599982083
+    },
+    {
+      "id": "batch1-0995",
+      "truth": {
+        "invoice_number": "65923175",
+        "invoice_date": "2019-12-13",
+        "due_date": null,
+        "seller": {
+          "name": "Hurst-Humphrey",
+          "address": "400 Gregory Inlet\nEast James, MA 33465"
+        },
+        "client": {
+          "name": "Huber-Johnson",
+          "address": "91400 Ronald Freeway\nTimothyberg, RI 30299"
+        },
+        "items": [
+          {
+            "description": "HP ProDesk 400 G5 Mini\nDesktop Computer i5-9500T\n8GB 256GB SSD W10P",
+            "quantity": "3.00",
+            "total_price": "891.00"
+          }
+        ],
+        "tax": "81.00",
+        "discount": null,
+        "total": "891.00",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GB43YRYE70107285125489",
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "65923175",
+        "invoice_date": "2019-12-13",
+        "due_date": null,
+        "seller": {
+          "name": "Hurst-Humphrey",
+          "address": "400 Gregory Inlet\nEast James, MA 33465"
+        },
+        "client": {
+          "name": "Huber-Johnson",
+          "address": "91400 Ronald Freeway\nTimothyberg, RI 30299"
+        },
+        "items": [
+          {
+            "description": "HP ProDesk 400 GS Mini Desktop Computer i5-9500T 8GB 256GB SSD WIOP",
+            "quantity": "3",
+            "total_price": "810"
+          }
+        ],
+        "tax": "81",
+        "discount": null,
+        "total": "891",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GB43YRYE70107285125489",
+          "payment_method": "IBAN"
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 1.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 1.0,
+        "seller_address": 1.0,
+        "client_address": 1.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 0.0
+      },
+      "attempts": 1,
+      "input_tokens": 1515,
+      "output_tokens": 306,
+      "latency_s": 19.91057649999857
+    },
+    {
+      "id": "batch1-1282",
+      "truth": {
+        "invoice_number": "34218641",
+        "invoice_date": "2017-02-25",
+        "due_date": null,
+        "seller": {
+          "name": "Ferguson LLC",
+          "address": "9670 Oconnor Crest\nMichaelton, IL 88106"
+        },
+        "client": {
+          "name": "Reynolds-Mccoy",
+          "address": "35090 Brittany Motorway\nKathleenland, GA 02481"
+        },
+        "items": [
+          {
+            "description": "Beach Lunch Lounge Striped Shirt Dress Large Navy Blue White Long Sleeve Causal",
+            "quantity": "3.00",
+            "total_price": "56.07"
+          },
+          {
+            "description": "SCOTT MCCINTOCK SIZE 12 BLACK PARTY DRESS WITH SPARKLIND TOP",
+            "quantity": "3.00",
+            "total_price": "82.50"
+          },
+          {
+            "description": "Unbranded Dress Sleeveless Cowl Neck Gold Silver Purple Metallic Size 6 S",
+            "quantity": "2.00",
+            "total_price": "22.00"
+          },
+          {
+            "description": "Lands End Womens 3/4 Sleeve Dress Plus 3X Navy Blue Floral Cotton Knit 482038",
+            "quantity": "3.00",
+            "total_price": "70.06"
+          }
+        ],
+        "tax": "20.97",
+        "discount": null,
+        "total": "230.63",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "34218641",
+        "invoice_date": "2017-02-25",
+        "due_date": null,
+        "seller": {
+          "name": "Ferguson LLC",
+          "address": "9670 Oconnor Crest\nMichaelton, IL 88106"
+        },
+        "client": {
+          "name": "Reynolds-Mccoy",
+          "address": "35090 Brittany Motorway\nKathleenland, GA 02481"
+        },
+        "items": [
+          {
+            "description": "Beach Lunch Lounge Striped Shirt Dress Large Navy Blue White Long Sleeve Causal",
+            "quantity": "3",
+            "total_price": "50.97"
+          },
+          {
+            "description": "SCOTT McCINTOCK SIZE 12 BLACK PARTY DRESS WITH SPARKLIND TOP",
+            "quantity": "3",
+            "total_price": "75"
+          },
+          {
+            "description": "Unbranded Dress Sleeveless Cowl Neck Gold Silver Purple Metallic Size 6 S",
+            "quantity": "2",
+            "total_price": "20"
+          },
+          {
+            "description": "Lands End Womens 3/4 Sleeve Dress Plus 3X Blue Floral Cotton Knit 482038",
+            "quantity": "3",
+            "total_price": "63.69"
+          }
+        ],
+        "tax": "20.97",
+        "discount": null,
+        "total": "230.63",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GBIOPNAJ35492322613896",
+          "payment_method": "IBAN"
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 1.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 1.0,
+        "seller_address": 1.0,
+        "client_address": 1.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 0.0
+      },
+      "attempts": 1,
+      "input_tokens": 1645,
+      "output_tokens": 449,
+      "latency_s": 20.333931799978018
+    },
+    {
+      "id": "batch1-0570",
+      "truth": {
+        "invoice_number": "69934544",
+        "invoice_date": "2014-04-17",
+        "due_date": null,
+        "seller": {
+          "name": "Spence-Castro",
+          "address": "547 Reynolds Trafficway Suite 938\nJoshuabury, RI 79742"
+        },
+        "client": {
+          "name": "Wolfe and Sons",
+          "address": "45940 Larson Stravenue Suite 451\nPort Michelle, WI 66283"
+        },
+        "items": [
+          {
+            "description": "Hammered Brass Over Stainless steel Stemless Wine Glasses/Candle Holders",
+            "quantity": "4.00",
+            "total_price": "39.96"
+          }
+        ],
+        "tax": "4.00",
+        "discount": null,
+        "total": "43.96",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "69934544",
+        "invoice_date": "2014-04-17",
+        "due_date": null,
+        "seller": {
+          "name": "Spence-Castro",
+          "address": "547 Reynolds Trafficway Suite 938\nJoshuabury, RI 79742"
+        },
+        "client": {
+          "name": "Wolfe and Sons",
+          "address": "45940 Larson Stravenue Suite 451\nPort Michelle, WI 66283"
+        },
+        "items": [
+          {
+            "description": "Hammered Brass Over Stainless steel Stemless Wine Glassesl Candle Holders",
+            "quantity": "4",
+            "total_price": "39.96"
+          }
+        ],
+        "tax": "4",
+        "discount": null,
+        "total": "43.96",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GBZZMTVU06245364076494",
+          "payment_method": "IBAN"
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 1.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 1.0,
+        "seller_address": 1.0,
+        "client_address": 1.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 1.0
+      },
+      "attempts": 1,
+      "input_tokens": 1498,
+      "output_tokens": 294,
+      "latency_s": 19.769675100047607
+    },
+    {
+      "id": "batch1-0014",
+      "truth": {
+        "invoice_number": "77596491",
+        "invoice_date": "2021-01-31",
+        "due_date": null,
+        "seller": {
+          "name": "Tran, Hurst and Rodgers",
+          "address": "Unit 2493 Box 1389\nDPO AP 75814"
+        },
+        "client": {
+          "name": "Stephenson Inc",
+          "address": "716 Wright Flat Apt. 385\nSouth Carrie, GA 17790"
+        },
+        "items": [
+          {
+            "description": "Earl Scruggs and the 5-String Banjo: Revised and Enhanced Edition (Paperback or",
+            "quantity": "1.00",
+            "total_price": "24.95"
+          }
+        ],
+        "tax": "2.27",
+        "discount": null,
+        "total": "24.95",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GB04ZWCK22425880230961",
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "77596491",
+        "invoice_date": "2021-01-31",
+        "due_date": null,
+        "seller": {
+          "name": "Tran, Hurst and Rodgers",
+          "address": "Unit 2493 Box 1389\nDPO AP 75814"
+        },
+        "client": {
+          "name": "Stephenson Inc",
+          "address": "716 Wright Flat Apt 385\nSouth Carrie, GA 17790"
+        },
+        "items": [
+          {
+            "description": "Earl Scruggs and the 5-String Banjo: Revised and Enhanced Edition (Paperback or",
+            "quantity": "1",
+            "total_price": "24.95"
+          }
+        ],
+        "tax": "2.27",
+        "discount": null,
+        "total": "24.95",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GBO4ZWCK22425880230961",
+          "payment_method": "IBAN"
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 1.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 1.0,
+        "seller_address": 1.0,
+        "client_address": 1.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 1.0
+      },
+      "attempts": 1,
+      "input_tokens": 1503,
+      "output_tokens": 299,
+      "latency_s": 20.137458799988963
+    },
+    {
+      "id": "batch1-0327",
+      "truth": {
+        "invoice_number": "35163496",
+        "invoice_date": "2019-10-28",
+        "due_date": null,
+        "seller": {
+          "name": "Mcpherson, Stark and Rodriguez",
+          "address": "0313 Clayton Hills\nHughesbury, NC 74255"
+        },
+        "client": {
+          "name": "Holland LLC",
+          "address": "486 Key Square Apt. 882\nSouth Joshua, MN 08706"
+        },
+        "items": [
+          {
+            "description": "Lily Pulitzer Beach Fit & Flare\nDress 8 New",
+            "quantity": "3.00",
+            "total_price": "224.40"
+          },
+          {
+            "description": "Diane Von Furstenberg Wrap\nRed Black Classic Dress Size 14",
+            "quantity": "3.00",
+            "total_price": "214.50"
+          },
+          {
+            "description": "CLIFFORD & WILLS BLACK\nNET/MESH OVER TAUPE LONG\nDRESS SIZE 4",
+            "quantity": "2.00",
+            "total_price": "13.18"
+          },
+          {
+            "description": "Sequence dress Size Small",
+            "quantity": "4.00",
+            "total_price": "154.00"
+          },
+          {
+            "description": "Forever 21 Blue A-Line Dress\nSIZE MEDIUM",
+            "quantity": "4.00",
+            "total_price": "65.96"
+          },
+          {
+            "description": "Jones Wear Dress Women White\nPink Floral Sleeveless Formal\nTea Dress Size 12",
+            "quantity": "5.00",
+            "total_price": "110.00"
+          },
+          {
+            "description": "Newborn Toddler Baby Girls\nFloral Print Romper Dress\nBodysuits Ouftits Clothes",
+            "quantity": "1.00",
+            "total_price": "10.07"
+          }
+        ],
+        "tax": "72.01",
+        "discount": null,
+        "total": "792.10",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GB30OHIA82911985424024",
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "35163496",
+        "invoice_date": "2019-10-28",
+        "due_date": null,
+        "seller": {
+          "name": "Mcpherson, Stark and Rodriguez",
+          "address": "0313 Clayton Hills 486 Square Apt: 882 Hughesbury, NC 74255"
+        },
+        "client": {
+          "name": "Holland LLC",
+          "address": "South Joshua, MN 08706"
+        },
+        "items": [
+          {
+            "description": "Lily Pulitzer Beach Fit & Flare Dress 8 New",
+            "quantity": "3",
+            "total_price": "224.4"
+          },
+          {
+            "description": "Diane Von Furstenberg Wrap Red Black Classic Dress Size 14",
+            "quantity": "3",
+            "total_price": "214.5"
+          },
+          {
+            "description": "CLIFFORD & WILLS BLACK NETIMESH OVER TAUPE LONG DRESS SIZE",
+            "quantity": "2",
+            "total_price": "13.18"
+          },
+          {
+            "description": "Sequence dress Size Small",
+            "quantity": "4",
+            "total_price": "154"
+          },
+          {
+            "description": "Forever 21 Blue A-Line Dress SIZE MEDIUM",
+            "quantity": "4",
+            "total_price": "65.96"
+          },
+          {
+            "description": "Jones Wear Dress Women White Pink Floral Sleeveless Formal Tea Dress Size 12",
+            "quantity": "5",
+            "total_price": "110"
+          },
+          {
+            "description": "Newborn Toddler Baby Girls Floral Print Romper Dress Bodysuits Ouftits Clothes",
+            "quantity": "1",
+            "total_price": "10.07"
+          }
+        ],
+        "tax": "72.01",
+        "discount": null,
+        "total": "792.1",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GB3OOHIA82911985424024",
+          "payment_method": "IBAN"
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 1.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 1.0,
+        "seller_address": 0.0,
+        "client_address": 0.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 1.0
+      },
+      "attempts": 1,
+      "input_tokens": 1755,
+      "output_tokens": 584,
+      "latency_s": 20.35320709994994
+    },
+    {
+      "id": "batch1-0941",
+      "truth": {
+        "invoice_number": "63665479",
+        "invoice_date": "2017-02-12",
+        "due_date": null,
+        "seller": {
+          "name": "Lowery LLC",
+          "address": "90317 Michael Flats Suite 502\nEast Lisaville, DC 67918"
+        },
+        "client": {
+          "name": "Carrillo-Montoya",
+          "address": "089 Adam Knolls Apt. 628\nAndreaside, UT 62682"
+        },
+        "items": [
+          {
+            "description": "Vince Camuto Sweater Dress\nSize Medium Striped Long\nSleeve",
+            "quantity": "5.00",
+            "total_price": "176.00"
+          }
+        ],
+        "tax": "16.00",
+        "discount": null,
+        "total": "176.00",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GB08JPBK40228601332306",
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "63665479",
+        "invoice_date": "2017-12-02",
+        "due_date": null,
+        "seller": {
+          "name": "Lowery LLC",
+          "address": "90317 Michael Flats Suite 502\nEast Lisaville; DC 67918"
+        },
+        "client": {
+          "name": "Carrillo-Montoya",
+          "address": "089 Adam Knolls Apt: 628\nAndreaside, UT 62682"
+        },
+        "items": [
+          {
+            "description": "Vince Camuto Sweater Dress Size Medium Striped Long Sleeve",
+            "quantity": "5",
+            "total_price": "160"
+          }
+        ],
+        "tax": "16",
+        "discount": null,
+        "total": "176",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GBOBJPBK40228601332306",
+          "payment_method": "IBAN"
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 0.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 1.0,
+        "seller_address": 1.0,
+        "client_address": 1.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 0.0
+      },
+      "attempts": 1,
+      "input_tokens": 1506,
+      "output_tokens": 294,
+      "latency_s": 19.74657890002709
+    },
+    {
+      "id": "batch1-0772",
+      "truth": {
+        "invoice_number": "20850516",
+        "invoice_date": "2017-07-10",
+        "due_date": null,
+        "seller": {
+          "name": "Carney-Rogers",
+          "address": "USNS Peterson\nFPO AP 71052"
+        },
+        "client": {
+          "name": "Duncan, Mendoza and Mitchell",
+          "address": "21954 Eduardo Passage\nSouth Brianchester, MI 84023"
+        },
+        "items": [
+          {
+            "description": "Jordan B'Loyal Boys Grade\nSchool Sneakers US 3Y",
+            "quantity": "4.00",
+            "total_price": "39.60"
+          },
+          {
+            "description": "Western Chief Kids' Boys Classic\nRain Boots w/ Pull Handles Navy\nBlue Size 12",
+            "quantity": "1.00",
+            "total_price": "10.99"
+          },
+          {
+            "description": "Hot Toys COSB748 Mandalorian\n& The Child COSBABY Mini\nFigure Model Collection",
+            "quantity": "4.00",
+            "total_price": "144.72"
+          }
+        ],
+        "tax": "17.76",
+        "discount": null,
+        "total": "195.31",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "20850516",
+        "invoice_date": "2017-10-07",
+        "due_date": null,
+        "seller": {
+          "name": "Carney-Rogers",
+          "address": "Duncan; Mendoza and Mitchell USNS Peterson 21954 Eduardo Passage FPO AP 71052"
+        },
+        "client": {
+          "name": "South Brianchester",
+          "address": "MI 84023"
+        },
+        "items": [
+          {
+            "description": "Jordan B'Loyal Boys Grade School Sneakers US 3Y",
+            "quantity": "4",
+            "total_price": "39.6"
+          },
+          {
+            "description": "Western Chief Kids' Boys Classic Rain Boots w/ Pull Handles Blue Size 12",
+            "quantity": "1",
+            "total_price": "10.99"
+          },
+          {
+            "description": "Hot COSB748 Mandalorian & The Child COSBABY Mini Figure Model Collection",
+            "quantity": "4",
+            "total_price": "144.72"
+          }
+        ],
+        "tax": "17.76",
+        "discount": null,
+        "total": "195.31",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GBASNZEO29152051083956",
+          "payment_method": "IBAN"
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 0.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 0.0,
+        "seller_address": 0.0,
+        "client_address": 0.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 1.0
+      },
+      "attempts": 1,
+      "input_tokens": 1589,
+      "output_tokens": 386,
+      "latency_s": 20.240256599965505
+    },
+    {
+      "id": "batch1-0319",
+      "truth": {
+        "invoice_number": "50840230",
+        "invoice_date": "2017-04-27",
+        "due_date": null,
+        "seller": {
+          "name": "Reyes Ltd",
+          "address": "11661 Conner Valley Suite 968\nPort Veronica, OK 65788"
+        },
+        "client": {
+          "name": "Parker, Hood and Harvey",
+          "address": "377 Andrew Avenue\nPort Coreyton, IA 39732"
+        },
+        "items": [
+          {
+            "description": "B311 Nintendo 3DS console\nCosmo Black Japan x",
+            "quantity": "1.00",
+            "total_price": "13.19"
+          },
+          {
+            "description": "Sony PlayStation 2 Black Home\nConsole",
+            "quantity": "4.00",
+            "total_price": "330.00"
+          },
+          {
+            "description": "Nintendo BLUE Wii System\nGame Console Complete with 2\nMotion Remotes Tested Work",
+            "quantity": "1.00",
+            "total_price": "109.98"
+          },
+          {
+            "description": "Microsoft Xbox 360 Console 49\nGame Bundle 250GB Black",
+            "quantity": "1.00",
+            "total_price": "27.50"
+          },
+          {
+            "description": "Sega Saturn HST-3220 white\nConsole from japan",
+            "quantity": "1.00",
+            "total_price": "112.53"
+          }
+        ],
+        "tax": "53.93",
+        "discount": null,
+        "total": "593.20",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "50840230",
+        "invoice_date": "2017-04-27",
+        "due_date": null,
+        "seller": {
+          "name": "Reyes Ltd",
+          "address": "11661 Conner Valley Suite 968\nPort Veronica, OK 65788"
+        },
+        "client": {
+          "name": "Parker, Hood and Harvey",
+          "address": "377 Andrew Avenue\nPort Coreyton, IA 39732"
+        },
+        "items": [
+          {
+            "description": "B311 Nintendo 3DS console Cosmo Black Japan",
+            "quantity": "1",
+            "total_price": "11.99"
+          },
+          {
+            "description": "PlayStation 2 Black Home Console",
+            "quantity": "4",
+            "total_price": "300"
+          },
+          {
+            "description": "Nintendo BLUE Wii System Game Console Complete with 2 Motion Remotes Tested Work",
+            "quantity": "1",
+            "total_price": "99.98"
+          },
+          {
+            "description": "Microsoft Xbox 360 Console 49 Game Bundle 250GB Black",
+            "quantity": "1",
+            "total_price": "25"
+          },
+          {
+            "description": "Sega Saturn HST-3220 white Console from japan",
+            "quantity": "1",
+            "total_price": "102.3"
+          }
+        ],
+        "tax": "53.93",
+        "discount": null,
+        "total": "593.2",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 1.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 1.0,
+        "seller_address": 1.0,
+        "client_address": 1.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 0.0
+      },
+      "attempts": 1,
+      "input_tokens": 1674,
+      "output_tokens": 466,
+      "latency_s": 20.238570899993647
+    },
+    {
+      "id": "batch1-0441",
+      "truth": {
+        "invoice_number": "81149702",
+        "invoice_date": "2012-02-05",
+        "due_date": null,
+        "seller": {
+          "name": "Vega Inc",
+          "address": "08135 Meyer Walk\nWilsonport, OR 74032"
+        },
+        "client": {
+          "name": "Sanchez, Miller and Mitchell",
+          "address": "36708 Dawn Roads Apt. 402\nNew Kennethview, RI 40298"
+        },
+        "items": [
+          {
+            "description": "6 Pairs Of Jordan's Size 7y",
+            "quantity": "2.00",
+            "total_price": "286.00"
+          },
+          {
+            "description": "Little Boys Size 2 Son Of Mars Jordan",
+            "quantity": "2.00",
+            "total_price": "41.80"
+          },
+          {
+            "description": "Timberland Women's/Junior's Premium 6\" Navy Waterproof Boots 3793A",
+            "quantity": "2.00",
+            "total_price": "175.98"
+          },
+          {
+            "description": "New KID CUDI \"WZRD\" Rap Hip Hop Soul Music Men's Black T-Shirt Size S to 3XL",
+            "quantity": "5.00",
+            "total_price": "123.69"
+          },
+          {
+            "description": "5 YOUTH Boys Big Kids Nike Jordan 6-17-23 Basketball White red Black 428818 100",
+            "quantity": "3.00",
+            "total_price": "296.97"
+          }
+        ],
+        "tax": "84.04",
+        "discount": null,
+        "total": "924.44",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "81149702",
+        "invoice_date": "2012-05-02",
+        "due_date": null,
+        "seller": {
+          "name": "Vega Inc",
+          "address": "08135 Meyer Walk\nWilsonport, OR 74032"
+        },
+        "client": {
+          "name": "Sanchez, Miller and Mitchell",
+          "address": "36708 Dawn Roads Apt. 402\nNew Kennethview, RI 40298"
+        },
+        "items": [
+          {
+            "description": "6 Pairs Of Jordan's Size Ty",
+            "quantity": "2",
+            "total_price": "260"
+          },
+          {
+            "description": "Little Size 2 Son Of Mars Jordan Timberland Women'sllunior's Premium 6\" Navy Waterproof Boots 3793A",
+            "quantity": "2",
+            "total_price": "38"
+          },
+          {
+            "description": "New KID CUDI \"WZRD Rap Hip Hop Soul Music Men's Black T-Shirt Size S to 3XL",
+            "quantity": "2",
+            "total_price": "159.98"
+          },
+          {
+            "description": "5 YOUTH Boys Big Kids Nike Jordan 6-17-23 Basketball White red Black 428818 100",
+            "quantity": "5",
+            "total_price": "112.45"
+          },
+          {
+            "description": "Boys",
+            "quantity": "3",
+            "total_price": "269.97"
+          }
+        ],
+        "tax": "84.04",
+        "discount": null,
+        "total": "924.44",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GB91ZZUL44895073330541",
+          "payment_method": "IBAN"
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 0.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 1.0,
+        "seller_address": 1.0,
+        "client_address": 1.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 0.0
+      },
+      "attempts": 1,
+      "input_tokens": 1716,
+      "output_tokens": 525,
+      "latency_s": 19.879975600051694
+    },
+    {
+      "id": "batch1-0765",
+      "truth": {
+        "invoice_number": "97159829",
+        "invoice_date": "2015-09-18",
+        "due_date": null,
+        "seller": {
+          "name": "Bradley-Andrade",
+          "address": "9879 Elizabeth Common\nLake Jonathan, RI 12335"
+        },
+        "client": {
+          "name": "Castro PLC",
+          "address": "Unit 9678 Box 9664\nDPO AP 69387"
+        },
+        "items": [
+          {
+            "description": "12\" Marble Lapis Inlay Chess Table Top With 2\" Pieces & 15\" Wooden Stand W537",
+            "quantity": "2.00",
+            "total_price": "978.12"
+          }
+        ],
+        "tax": "88.92",
+        "discount": null,
+        "total": "978.12",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "97159829",
+        "invoice_date": "2015-09-18",
+        "due_date": null,
+        "seller": {
+          "name": "Bradley-Andrade",
+          "address": "9879 Elizabeth Common Unit 9678 Box 9664 Lake Jonathan, RI 12335"
+        },
+        "client": {
+          "name": "Castro PLC",
+          "address": "DPO AP 69387"
+        },
+        "items": [
+          {
+            "description": "12\" Marble Lapis Inlay Chess Table Top With 2\" Pieces & 15\" Wooden Stand W537",
+            "quantity": "2",
+            "total_price": "978.12"
+          }
+        ],
+        "tax": "88.92",
+        "discount": null,
+        "total": "978.12",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GBBILZWO32519172531418",
+          "payment_method": "IBAN"
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 1.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 1.0,
+        "seller_address": 0.0,
+        "client_address": 0.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 1.0
+      },
+      "attempts": 1,
+      "input_tokens": 1514,
+      "output_tokens": 298,
+      "latency_s": 19.823166600021068
+    },
+    {
+      "id": "batch1-0190",
+      "truth": {
+        "invoice_number": "11460594",
+        "invoice_date": "2016-04-09",
+        "due_date": null,
+        "seller": {
+          "name": "Reyes-Ellis",
+          "address": "73790 Gaines Lodge Suite 712\nTeresaland, AL 48608"
+        },
+        "client": {
+          "name": "Walsh-Pearson",
+          "address": "3253 Kelly Underpass\nEast Melody, IN 80458"
+        },
+        "items": [
+          {
+            "description": "Wine Bottle Holder From Costa Rica Has A Parrot Painted On It",
+            "quantity": "1.00",
+            "total_price": "5.50"
+          },
+          {
+            "description": "Wine Glasses Wall Mount Wine Glass Rack Storage Shelf for The Cabinet",
+            "quantity": "1.00",
+            "total_price": "23.72"
+          },
+          {
+            "description": "Wine Rack Holder Iron Art Hanging Racks Glass Cup Stemware Shelf Mounted 2 Color",
+            "quantity": "4.00",
+            "total_price": "82.50"
+          },
+          {
+            "description": "Lolita Hand Painted Christmas Wine Glass - Gingerbread Wonderland Rare",
+            "quantity": "2.00",
+            "total_price": "417.98"
+          },
+          {
+            "description": "2 Hand Blown Wine Water Goblet Glass Art Mexico Pulled Feather Iridescent Swirl",
+            "quantity": "2.00",
+            "total_price": "65.98"
+          },
+          {
+            "description": "Leed's Wine Companion Bottle Corkscrew Opener Gift Box Set with Foil Cutter",
+            "quantity": "2.00",
+            "total_price": "16.50"
+          },
+          {
+            "description": "Set of 2 Stemless Christmas Wine Glasses NEW",
+            "quantity": "2.00",
+            "total_price": "26.40"
+          }
+        ],
+        "tax": "58.05",
+        "discount": null,
+        "total": "638.57",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "11460594",
+        "invoice_date": "2016-09-04",
+        "due_date": null,
+        "seller": {
+          "name": "Reyes-Ellis",
+          "address": "73790 Gaines Lodge Suite 712\nTeresaland, AL 48608"
+        },
+        "client": {
+          "name": "Walsh-Pearson",
+          "address": "3253 Kelly Underpass\nEast Melody, IN 80458"
+        },
+        "items": [
+          {
+            "description": "Wine Bottle Holder From Costa Rica Has A Parrot Painted On It",
+            "quantity": "1",
+            "total_price": "5"
+          },
+          {
+            "description": "2 Wine Glasses Wall Mount Wine Glass Rack Storage Shelf for The Cabinet",
+            "quantity": "1",
+            "total_price": "21.56"
+          },
+          {
+            "description": "Wine Rack Holder Iron Art Hanging Racks Glass Cup Stemware Shelf Mounted 2 Color",
+            "quantity": "4",
+            "total_price": "75"
+          },
+          {
+            "description": "Lolita Hand Painted Christmas Wine Glass Gingerbread Wonderland Rare",
+            "quantity": "2",
+            "total_price": "379.98"
+          },
+          {
+            "description": "2 Hand Blown Wine Water Goblet Glass Art Mexico Pulled Feather Iridescent Swirl",
+            "quantity": "2",
+            "total_price": "59.98"
+          },
+          {
+            "description": "Leed's Wine Companion Bottle Corkscrew Opener Gift Box Set with Foil Cutter",
+            "quantity": "2",
+            "total_price": "15"
+          },
+          {
+            "description": "Set of 2 Stemless Christmas Wine Glasses NEW",
+            "quantity": "2",
+            "total_price": "24"
+          }
+        ],
+        "tax": "58.05",
+        "discount": null,
+        "total": "638.57",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": "IBAN: GB29MQOF52854945132388"
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 0.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 1.0,
+        "seller_address": 1.0,
+        "client_address": 1.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 0.0
+      },
+      "attempts": 1,
+      "input_tokens": 1761,
+      "output_tokens": 589,
+      "latency_s": 20.206445100018755
+    },
+    {
+      "id": "batch1-0854",
+      "truth": {
+        "invoice_number": "57114004",
+        "invoice_date": "2012-03-20",
+        "due_date": null,
+        "seller": {
+          "name": "Parker-Gonzalez",
+          "address": "702 Hill Lake Suite 129\nWest Samantha, KS 31457"
+        },
+        "client": {
+          "name": "Gardner, Hernandez and Hart",
+          "address": "PSC 7928, Box 7446\nAPO AE 33867"
+        },
+        "items": [
+          {
+            "description": "Seashells of North America: A\nGuide to Field Ident",
+            "quantity": "3.00",
+            "total_price": "14.82"
+          }
+        ],
+        "tax": "1.35",
+        "discount": null,
+        "total": "14.82",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "57114004",
+        "invoice_date": "2012-03-20",
+        "due_date": null,
+        "seller": {
+          "name": "Parker-Gonzalez",
+          "address": "702 Hill Lake Suite 129\nWest Samantha, KS 31457"
+        },
+        "client": {
+          "name": "Gardner , Hernandez and Hart",
+          "address": "PSC 7928, Box 7446\nAPO AE 33867"
+        },
+        "items": [
+          {
+            "description": "Seashells of North America: A Guide to Field Ident",
+            "quantity": "3",
+            "total_price": "13.47"
+          }
+        ],
+        "tax": "1.35",
+        "discount": null,
+        "total": "14.82",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GBZ3KBWT75185699279775",
+          "payment_method": "IBAN"
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 1.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 0.0,
+        "seller_address": 1.0,
+        "client_address": 1.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 0.0
+      },
+      "attempts": 1,
+      "input_tokens": 1494,
+      "output_tokens": 294,
+      "latency_s": 19.715348800003994
+    },
+    {
+      "id": "batch1-0199",
+      "truth": {
+        "invoice_number": "82017885",
+        "invoice_date": "2012-01-20",
+        "due_date": null,
+        "seller": {
+          "name": "Porter PLC",
+          "address": "018 Bowers Road Suite 884\nMartineztown, NV 84220"
+        },
+        "client": {
+          "name": "Webb, Bradshaw and Keller",
+          "address": "657 Carmen Causeway Suite 808\nWebbhaven, KS 52749"
+        },
+        "items": [
+          {
+            "description": "PUMA RS DREAMER SUPER\nMARIO 64 NINTENDO Little Kids\nUS 2.5",
+            "quantity": "4.00",
+            "total_price": "550.00"
+          },
+          {
+            "description": "NWT VANS BOYS/YOUTH SK8-HI\nMTE SNEAKERS/SHOES SIZE\n13.BRAND NEW FOR 2020!\nWOW!",
+            "quantity": "1.00",
+            "total_price": "27.49"
+          },
+          {
+            "description": "Florsheim kid's boys Lace Up\nOxford Suede Dress Shoes Size\n6M Solid Beige",
+            "quantity": "4.00",
+            "total_price": "131.96"
+          },
+          {
+            "description": "jordan 3 white cement size 13.5\nkids youth boys",
+            "quantity": "4.00",
+            "total_price": "92.40"
+          },
+          {
+            "description": "Roper Boys' American Patriot\nBoot Square Toe Sz 4 Big Kids\nFlag Red White Blue",
+            "quantity": "4.00",
+            "total_price": "215.60"
+          },
+          {
+            "description": "Boys water/beach/pool black\norange and blue hook and loop\nsize 13-1 shoes",
+            "quantity": "5.00",
+            "total_price": "6.49"
+          }
+        ],
+        "tax": "93.09",
+        "discount": null,
+        "total": "1023.94",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "82017885",
+        "invoice_date": "2012-01-20",
+        "due_date": null,
+        "seller": {
+          "name": "Porter PLC",
+          "address": "018 Bowers Road Suite 884 Martineztown, NV 84220"
+        },
+        "client": {
+          "name": "Webb, Bradshaw and Keller",
+          "address": "657 Carmen Causeway Suite 808 Webbhaven, KS 52749"
+        },
+        "items": [
+          {
+            "description": "PUMA RS DREAMER SUPER",
+            "quantity": "4",
+            "total_price": "500"
+          },
+          {
+            "description": "MARIO 64 NINTENDO Little Kids US 2.5 2 NWT VANS BOYSIYOUTH SK8-HI MTE SNEAKERSISHOES SIZE 13.BRAND NEW FOR 2020! WOW!",
+            "quantity": "1",
+            "total_price": "24.99"
+          },
+          {
+            "description": "Florsheim kid's Lace Up Oxford Suede Dress Shoes Size 6M Solid Beige",
+            "quantity": "4",
+            "total_price": "119.96"
+          },
+          {
+            "description": "jordan 3 white cement size 13.5 kids youth boys",
+            "quantity": "4",
+            "total_price": "84"
+          },
+          {
+            "description": "Roper Boys' American Patriot Boot Square Toe Sz 4 Big Kids Flag Red White Blue",
+            "quantity": "4",
+            "total_price": "196"
+          },
+          {
+            "description": "Boys water/beach/pool black orange and blue hook and loop size 13-1 shoes",
+            "quantity": "5",
+            "total_price": "5.9"
+          }
+        ],
+        "tax": "93.09",
+        "discount": null,
+        "total": "1023.94",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 1.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 1.0,
+        "seller_address": 1.0,
+        "client_address": 1.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 0.0
+      },
+      "attempts": 1,
+      "input_tokens": 1774,
+      "output_tokens": 566,
+      "latency_s": 20.35511800000677
+    },
+    {
+      "id": "batch1-0811",
+      "truth": {
+        "invoice_number": "90446683",
+        "invoice_date": "2016-02-11",
+        "due_date": null,
+        "seller": {
+          "name": "Chang-Cooper",
+          "address": "452 Miller Plains Apt. 418\nBarrettside, UT 97139"
+        },
+        "client": {
+          "name": "Peterson-Long",
+          "address": "92441 Kimberly Curve\nEast Mathew, OH 84858"
+        },
+        "items": [
+          {
+            "description": "Cabi 5610 Striped White Blue Launch Maxi Dress Womens Sz M",
+            "quantity": "3.00",
+            "total_price": "161.67"
+          },
+          {
+            "description": "Socialite White Black Striped A Line Dress With Pockets Large",
+            "quantity": "5.00",
+            "total_price": "55.00"
+          }
+        ],
+        "tax": "19.70",
+        "discount": null,
+        "total": "216.67",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "90446683",
+        "invoice_date": "2016-11-02",
+        "due_date": null,
+        "seller": {
+          "name": "Chang-Cooper",
+          "address": "452 Miller Plains Apt: 418 \n 92441 Kimberly Curve Barrettside UT 97139"
+        },
+        "client": {
+          "name": "Peterson-Long",
+          "address": "East Mathew, OH 84858"
+        },
+        "items": [
+          {
+            "description": "Cabi 5610 Striped White Blue",
+            "quantity": "3",
+            "total_price": "161.67"
+          },
+          {
+            "description": "Launch Maxi Dress Womens Sz M 2 Socialite White Black Striped A Line Dress With Pockets Large",
+            "quantity": "5",
+            "total_price": "55"
+          }
+        ],
+        "tax": "19.7",
+        "discount": null,
+        "total": "216.67",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 0.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 1.0,
+        "seller_address": 0.0,
+        "client_address": 0.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 1.0
+      },
+      "attempts": 1,
+      "input_tokens": 1549,
+      "output_tokens": 320,
+      "latency_s": 20.154087200004142
+    },
+    {
+      "id": "batch1-0780",
+      "truth": {
+        "invoice_number": "53575326",
+        "invoice_date": "2018-11-18",
+        "due_date": null,
+        "seller": {
+          "name": "Gay Group",
+          "address": "70540 Reed Road\nNelsonbury, NC 79376"
+        },
+        "client": {
+          "name": "Smith Inc",
+          "address": "2484 Turner Creek Apt. 955\nNew Elizabethmouth, MD 38112"
+        },
+        "items": [
+          {
+            "description": "Dell T1700 Precision Workstation Computer | Quad Xeon 32GB 1TB SSD Win 10 Pro",
+            "quantity": "2.00",
+            "total_price": "1517.98"
+          },
+          {
+            "description": "HP Compaq 6200 Pro SFF Desktop Computer Pentium Windows 10 System 500GB 1TB",
+            "quantity": "4.00",
+            "total_price": "501.42"
+          },
+          {
+            "description": "Intel Compute Stick (32GB, Intel Atom, 1.33GHz, 2GB) PC Desktop",
+            "quantity": "3.00",
+            "total_price": "148.50"
+          },
+          {
+            "description": "Dell Gaming PC 17, NVIDIA GTX 1650, SSD + 1TB, 16GB RAM, WIN10, Desktop Computer",
+            "quantity": "4.00",
+            "total_price": "2243.78"
+          },
+          {
+            "description": "HP Z420 Workstation Desktop Computer PC Intel Xeon 2.8GHZ 8GB 1TB Win10 Pro",
+            "quantity": "3.00",
+            "total_price": "659.83"
+          },
+          {
+            "description": "AMD Quad Core Custom Built Gaming PC Computer Desktop 16GB 2TB Blue LED",
+            "quantity": "5.00",
+            "total_price": "2804.95"
+          }
+        ],
+        "tax": "716.04",
+        "discount": null,
+        "total": "7876.46",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "53575326",
+        "invoice_date": "2018-11-18",
+        "due_date": null,
+        "seller": {
+          "name": "Group Smith Inc",
+          "address": "70540 Reed Road\nNelsonbury, NC 79376"
+        },
+        "client": {
+          "name": null,
+          "address": "2484 Turner Creek\nApt: 955\nNew Elizabethmouth, MD 38112"
+        },
+        "items": [
+          {
+            "description": "Dell T17OO Precision Workstation Computer Quad Xeon 32GB 1TB SSD Win 10 Pro",
+            "quantity": "2",
+            "total_price": "1379.98"
+          },
+          {
+            "description": "HP Compaq 6200 Pro SFF Desktop Computer Pentium Windows 10 System 500GB 1TB",
+            "quantity": "4",
+            "total_price": "455.84"
+          },
+          {
+            "description": "Intel Compute Stick (32GB, Intel Atom, 1.33GHz, 2GB) PC",
+            "quantity": "3",
+            "total_price": "135"
+          },
+          {
+            "description": "Desktop Dell Gaming PC I7 , NVIDIA GTX 1650, SSD + 1TB, 16GB RAM, WIN1O, Desktop Computer",
+            "quantity": "4",
+            "total_price": "2039.8"
+          },
+          {
+            "description": "HP Z420 Workstation Desktop Computer PC Intel Xeon 2.8GHZ 8GB 1TB Winlo Pro",
+            "quantity": "3",
+            "total_price": "599.85"
+          },
+          {
+            "description": "AMD Quad Core Custom Built Gaming PC Computer Desktop 16GB 2TB Blue LED",
+            "quantity": "5",
+            "total_price": "2549.95"
+          }
+        ],
+        "tax": "716.04",
+        "discount": null,
+        "total": "7876.46",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": "IBAN"
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 1.0,
+        "due_date": 1.0,
+        "seller_name": 0.0,
+        "client_name": 0.0,
+        "seller_address": 1.0,
+        "client_address": 1.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 0.0
+      },
+      "attempts": 1,
+      "input_tokens": 1821,
+      "output_tokens": 598,
+      "latency_s": 20.13996150001185
+    },
+    {
+      "id": "batch1-1312",
+      "truth": {
+        "invoice_number": "57567230",
+        "invoice_date": "2020-02-20",
+        "due_date": null,
+        "seller": {
+          "name": "Andrade Inc",
+          "address": "600 Gary Crest\nCodyview, MI 92743"
+        },
+        "client": {
+          "name": "Benson and Sons",
+          "address": "6196 Joshua Courts\nElizabethchester, WA 15829"
+        },
+        "items": [
+          {
+            "description": "Yilong 3'x5' Blue HandKnotted Silk Area Rug Antistatic Home Decor Carpet 975B",
+            "quantity": "2.00",
+            "total_price": "1980.00"
+          }
+        ],
+        "tax": "180.00",
+        "discount": null,
+        "total": "1980.00",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "57567230",
+        "invoice_date": "2020-02-20",
+        "due_date": null,
+        "seller": {
+          "name": "Andrade Inc",
+          "address": "600 Gary Crest\nCodyview, MI 92743"
+        },
+        "client": {
+          "name": "Benson and Sons",
+          "address": "6196 Joshua Courts\nElizabethchester, WA 15829"
+        },
+        "items": [
+          {
+            "description": "Yilong 3'x5 Blue HandKnotted Silk Area Rug Antistatic Home Decor Carpet 975B",
+            "quantity": "2",
+            "total_price": "1980"
+          }
+        ],
+        "tax": "180",
+        "discount": null,
+        "total": "1980",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GB68BBBT23752802004345",
+          "payment_method": "IBAN"
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 1.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 1.0,
+        "seller_address": 1.0,
+        "client_address": 1.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 1.0
+      },
+      "attempts": 1,
+      "input_tokens": 1519,
+      "output_tokens": 297,
+      "latency_s": 19.871825800044462
+    },
+    {
+      "id": "batch1-0542",
+      "truth": {
+        "invoice_number": "82038366",
+        "invoice_date": "2015-04-01",
+        "due_date": null,
+        "seller": {
+          "name": "Medina-Thompson",
+          "address": "3044 Suzanne Drive\nPerezview, MD 55158"
+        },
+        "client": {
+          "name": "Ramirez Inc",
+          "address": "36893 Donald Isle\nWest Nicoleberg, MT 47651"
+        },
+        "items": [
+          {
+            "description": "NEC PC Engine INTERFACE UNIT IFU-30 CD ROM Console PI-TG001 Tested Japan",
+            "quantity": "3.00",
+            "total_price": "527.97"
+          },
+          {
+            "description": "Nintendo Switch Lite Gray CONSOLE ONLY - No Accessories or Charger [B5-2]",
+            "quantity": "5.00",
+            "total_price": "742.50"
+          },
+          {
+            "description": "HUGE Sony PlayStation 3 Console Lot w/ 30 Games! System Bundle PS3",
+            "quantity": "2.00",
+            "total_price": "659.89"
+          },
+          {
+            "description": "Xbox One X 1 TB Console w/ Wireless Controller",
+            "quantity": "3.00",
+            "total_price": "660.00"
+          },
+          {
+            "description": "Sony PlayStation 2 Black Home Console",
+            "quantity": "3.00",
+            "total_price": "247.50"
+          }
+        ],
+        "tax": "257.99",
+        "discount": null,
+        "total": "2837.86",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GB23HKLU13068276011034",
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "82038366",
+        "invoice_date": "2015-01-04",
+        "due_date": null,
+        "seller": {
+          "name": "Medina-Thompson",
+          "address": "36893 Donald Isle\nPerezview, MD 55158"
+        },
+        "client": {
+          "name": "Ramirez Inc",
+          "address": "3044 Suzanne Drive\nWest Nicoleberg, MT 47651"
+        },
+        "items": [
+          {
+            "description": "NEC PC Engine INTERFACE UNIT IFU-30 CD ROM Console PI-TGOO1 Tested Japan",
+            "quantity": "3",
+            "total_price": "527.97"
+          },
+          {
+            "description": "Nintendo Switch Lite Gray CONSOLE ONLY No Accessories or Charger [B5-2]",
+            "quantity": "5",
+            "total_price": "742.5"
+          },
+          {
+            "description": "HUGE PlayStation 3 Console Lot w/ 30 Games! System Bundle PS3 Xbox One X",
+            "quantity": "2",
+            "total_price": "659.89"
+          },
+          {
+            "description": "1 TB Console wl Wireless Controller",
+            "quantity": "3",
+            "total_price": "660"
+          },
+          {
+            "description": "PlayStation 2 Black Home Console",
+            "quantity": "3",
+            "total_price": "247.5"
+          }
+        ],
+        "tax": "257.99",
+        "discount": null,
+        "total": "2837.86",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GB23HKLU13068276011034",
+          "payment_method": "IBAN"
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 0.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 1.0,
+        "seller_address": 0.0,
+        "client_address": 0.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 1.0
+      },
+      "attempts": 1,
+      "input_tokens": 1696,
+      "output_tokens": 493,
+      "latency_s": 19.7285296000191
+    },
+    {
+      "id": "batch1-0089",
+      "truth": {
+        "invoice_number": "40259650",
+        "invoice_date": "2019-06-08",
+        "due_date": null,
+        "seller": {
+          "name": "Medina Inc",
+          "address": "3800 Audrey Ramp Apt. 617\nWest Kathryn, SC 31129"
+        },
+        "client": {
+          "name": "Mills Inc",
+          "address": "Unit 8065 Box 0489\nDPO AA 57123"
+        },
+        "items": [
+          {
+            "description": "Double Lever Wine Corker Used\nIn Good Shape",
+            "quantity": "5.00",
+            "total_price": "34.65"
+          },
+          {
+            "description": "Wine Bottle Opener Corkscrew\nSet RED 5 pc Stopper Pourer\nFoil Cutter Bottle",
+            "quantity": "1.00",
+            "total_price": "9.52"
+          },
+          {
+            "description": "500g Active Dry Yeast for\nAlcohol Fermentation / White\nWine Brewing with sacchar",
+            "quantity": "2.00",
+            "total_price": "43.98"
+          },
+          {
+            "description": "HAND PAINTED WINE GLASSES\nGRAPE DESIGN SET OF FOUR",
+            "quantity": "4.00",
+            "total_price": "65.96"
+          }
+        ],
+        "tax": "14.01",
+        "discount": null,
+        "total": "154.10",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "40259650",
+        "invoice_date": "2019-08-06",
+        "due_date": null,
+        "seller": {
+          "name": "Medina Inc",
+          "address": "3800 Audrey Ramp Apt 617 Unit 8065 Box 0489 West Kathryn, SC 31129"
+        },
+        "client": {
+          "name": "Mills Inc",
+          "address": "DPO AA 57123"
+        },
+        "items": [
+          {
+            "description": "Double Lever Wine Corker Used In Good Shape",
+            "quantity": "5",
+            "total_price": "31.5"
+          },
+          {
+            "description": "Wine Bottle Opener Corkscrew Set RED 5 pc Stopper Pourer Foil Cutter Bottle",
+            "quantity": "1",
+            "total_price": "8.65"
+          },
+          {
+            "description": "500g Active Dry Yeast for Alcohol Fermentation White Wine Brewing with sacchar",
+            "quantity": "2",
+            "total_price": "39.98"
+          },
+          {
+            "description": "HAND PAINTED WINE GLASSES GRAPE DESIGN SET OF FOUR",
+            "quantity": "4",
+            "total_price": "59.96"
+          }
+        ],
+        "tax": "14.01",
+        "discount": null,
+        "total": "154.1",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GB83WQSH89957836971047",
+          "payment_method": "IBAN"
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 0.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 1.0,
+        "seller_address": 0.0,
+        "client_address": 0.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 0.0
+      },
+      "attempts": 1,
+      "input_tokens": 1627,
+      "output_tokens": 438,
+      "latency_s": 20.96373170003062
+    },
+    {
+      "id": "batch1-1016",
+      "truth": {
+        "invoice_number": "65095335",
+        "invoice_date": "2017-02-15",
+        "due_date": null,
+        "seller": {
+          "name": "Payne-Davis",
+          "address": "2065 Joshua Via\nLake Chadmouth, TX 15224"
+        },
+        "client": {
+          "name": "Flores LLC",
+          "address": "45998 Lance Shores\nMartinchester, NH 74633"
+        },
+        "items": [
+          {
+            "description": "15\"x15\" White Marble Chess Top Table Carnelian Inlay Art Black Friday Gift Deco",
+            "quantity": "1.00",
+            "total_price": "660.00"
+          },
+          {
+            "description": "Antique Vintage style hand carved table *Unique*",
+            "quantity": "2.00",
+            "total_price": "28600.00"
+          },
+          {
+            "description": "15\"x15\" White Decorative Coffee Table Top Lapis Lazuli Marquetery Patio D\u00e9cor",
+            "quantity": "5.00",
+            "total_price": "3551.73"
+          },
+          {
+            "description": "6'x3' White Marble Dining Table Top Multi Inlay Floral Elephant Art Decor H4952",
+            "quantity": "2.00",
+            "total_price": "14098.68"
+          }
+        ],
+        "tax": "4264.58",
+        "discount": null,
+        "total": "46910.41",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "65095335",
+        "invoice_date": "2017-02-15",
+        "due_date": null,
+        "seller": {
+          "name": "Payne-Davis Flores LLC",
+          "address": "2065 Joshua Via\nLake Chadmouth, TX 15224"
+        },
+        "client": {
+          "name": null,
+          "address": "45998 Lance Shores\nMartinchester, NH 74633"
+        },
+        "items": [
+          {
+            "description": "15\"xl5 White Marble Chess Top Table Carnelian Inlay Art Black Friday Gift Deco",
+            "quantity": "1",
+            "total_price": "600"
+          },
+          {
+            "description": "2 Antique Vintage style hand carved table *Unique*",
+            "quantity": "2",
+            "total_price": "26000"
+          },
+          {
+            "description": "15\"x15 White Decorative Coffee Table Top Lapis Lazuli Marquetery Patio Decor",
+            "quantity": "5",
+            "total_price": "3228.85"
+          },
+          {
+            "description": "6'x3' White Marble Dining Table Multi Inlay Floral Elephant Art Decor H4952",
+            "quantity": "2",
+            "total_price": "12816.98"
+          }
+        ],
+        "tax": "4264.58",
+        "discount": null,
+        "total": "46910.41",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GBBZORRJ16785128958323",
+          "payment_method": null
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 1.0,
+        "due_date": 1.0,
+        "seller_name": 0.0,
+        "client_name": 0.0,
+        "seller_address": 1.0,
+        "client_address": 1.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 0.0
+      },
+      "attempts": 1,
+      "input_tokens": 1688,
+      "output_tokens": 456,
+      "latency_s": 19.86111769999843
+    },
+    {
+      "id": "batch1-1174",
+      "truth": {
+        "invoice_number": "23004223",
+        "invoice_date": "2020-03-05",
+        "due_date": null,
+        "seller": {
+          "name": "Jimenez, Hicks and Bailey",
+          "address": "5634 Scott Garden Apt. 650\nSusanchester, AR 02803"
+        },
+        "client": {
+          "name": "Gomez Ltd",
+          "address": "0883 Patrick Terrace\nJosehaven, GA 27723"
+        },
+        "items": [
+          {
+            "description": "Admission Assessment Exam Review 4th Edition by HESI (P.D.F)",
+            "quantity": "3.00",
+            "total_price": "8.25"
+          },
+          {
+            "description": "The Theory of Social Revolutions by Brooks Adams (English) Paperback Book Free S",
+            "quantity": "3.00",
+            "total_price": "56.07"
+          },
+          {
+            "description": "All American History Vol 1 Student Reader",
+            "quantity": "4.00",
+            "total_price": "43.96"
+          },
+          {
+            "description": "Principles of Virology, 2 Volume Set (ASM Books)",
+            "quantity": "2.00",
+            "total_price": "268.18"
+          },
+          {
+            "description": "How to Repair Home Laundry Appliances",
+            "quantity": "3.00",
+            "total_price": "41.12"
+          },
+          {
+            "description": "Tales from the Buffalo Bills",
+            "quantity": "3.00",
+            "total_price": "18.15"
+          },
+          {
+            "description": "Philadelphia Museum of Art: Handbook of the Collec",
+            "quantity": "3.00",
+            "total_price": "14.82"
+          }
+        ],
+        "tax": "40.96",
+        "discount": null,
+        "total": "450.54",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GB55XDOT36152114286113",
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "23004223",
+        "invoice_date": "2020-05-03",
+        "due_date": null,
+        "seller": {
+          "name": "Jimenez, Hicks and Bailey",
+          "address": "5634 Scott Garden Apt: 650\nSusanchester, AR 02803"
+        },
+        "client": {
+          "name": "Gomez Ltd",
+          "address": "0883 Patrick Terrace\nJosehaven, GA 27723"
+        },
+        "items": [
+          {
+            "description": "Admission Assessment Exam",
+            "quantity": "3",
+            "total_price": "7.5"
+          },
+          {
+            "description": "Review 4th Edition by HESI (P.DF)",
+            "quantity": null,
+            "total_price": null
+          },
+          {
+            "description": "The Theory of Social Revolutions by Brooks Adams (English) Paperback Book",
+            "quantity": "3",
+            "total_price": "50.97"
+          },
+          {
+            "description": "Free $ 3 AIl American History Vol 1 Student Reader",
+            "quantity": "4",
+            "total_price": "39.96"
+          },
+          {
+            "description": "Principles of Virology, 2 Volume Set (ASM Books)",
+            "quantity": "2",
+            "total_price": "243.8"
+          },
+          {
+            "description": "How to Repair Home Laundry Appliances",
+            "quantity": "3",
+            "total_price": "37.38"
+          },
+          {
+            "description": "Tales from the Buffalo Bills",
+            "quantity": "3",
+            "total_price": "16.5"
+          },
+          {
+            "description": "Philadelphia Museum of Art: Handbook of the Collec",
+            "quantity": "3",
+            "total_price": "13.47"
+          }
+        ],
+        "tax": "40.96",
+        "discount": null,
+        "total": "450.54",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GBSSXDOT36152114286113",
+          "payment_method": "IBAN"
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 0.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 1.0,
+        "seller_address": 1.0,
+        "client_address": 1.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 0.0,
+        "items_total_price_f1": 0.0
+      },
+      "attempts": 1,
+      "input_tokens": 1731,
+      "output_tokens": 596,
+      "latency_s": 20.6244990999694
+    },
+    {
+      "id": "batch1-0256",
+      "truth": {
+        "invoice_number": "77522687",
+        "invoice_date": "2019-05-14",
+        "due_date": null,
+        "seller": {
+          "name": "Smith, Page and Ross",
+          "address": "14891 Wong Common Suite 135\nPort Charlesfort, ID 79070"
+        },
+        "client": {
+          "name": "Powers LLC",
+          "address": "84169 Taylor Pine Apt. 088\nEast Sean, RI 05084"
+        },
+        "items": [
+          {
+            "description": "6'x3' Marble Counter Height Dining Table Top Multi Inlay Furniture Decor E955A",
+            "quantity": "3.00",
+            "total_price": "18048.95"
+          },
+          {
+            "description": "6'x3' Multi Pietra Dura Design Marble Dining Room Table Top Furniture Decor E764",
+            "quantity": "5.00",
+            "total_price": "29453.44"
+          }
+        ],
+        "tax": "4318.40",
+        "discount": null,
+        "total": "47502.39",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "77522687",
+        "invoice_date": "2019-05-14",
+        "due_date": null,
+        "seller": {
+          "name": "Smith, Page and Ross",
+          "address": "14891 Wong Common Suite 135 Port Charlesfort; ID 79070"
+        },
+        "client": {
+          "name": "Powers LLC",
+          "address": "84169 Taylor Pine Apt: 088 East Sean, RI 05084"
+        },
+        "items": [
+          {
+            "description": "6'x3' Marble Counter Height Dining Table Top Multi Inlay Furniture Decor E95SA",
+            "quantity": "3",
+            "total_price": "16408.14"
+          },
+          {
+            "description": "6'x3' Multi Pietra Dura Design Marble Dining Room Table Top Furniture Decor E764",
+            "quantity": "5",
+            "total_price": "26775.85"
+          }
+        ],
+        "tax": "4318.4",
+        "discount": null,
+        "total": "47502.39",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GBBOBDWO00859966448115",
+          "payment_method": "IBAN"
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 1.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 1.0,
+        "seller_address": 1.0,
+        "client_address": 1.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 0.0
+      },
+      "attempts": 2,
+      "input_tokens": 3661,
+      "output_tokens": 740,
+      "latency_s": 39.668544900021516
+    },
+    {
+      "id": "batch1-0851",
+      "truth": {
+        "invoice_number": "52721574",
+        "invoice_date": "2019-04-13",
+        "due_date": null,
+        "seller": {
+          "name": "Young-Wilkinson",
+          "address": "88051 Martin Street Apt. 011\nNorth Jesseview, ND 76590"
+        },
+        "client": {
+          "name": "Robertson Inc",
+          "address": "2899 Debbie Camp\nLake Jasmineside, MT 85989"
+        },
+        "items": [
+          {
+            "description": "AMD Dual Core 3.9Ghz 4GB DDR3 500GB WiFi Windows 10 office Desktop PC Computer",
+            "quantity": "1.00",
+            "total_price": "274.99"
+          },
+          {
+            "description": "Ryzen Gaming Computer",
+            "quantity": "5.00",
+            "total_price": "4136.00"
+          },
+          {
+            "description": "10 Core Gaming Computer\nDesktop PC Tower 1T 16GB R7 CUSTOM BUILT RED/BLACK",
+            "quantity": "2.00",
+            "total_price": "813.98"
+          }
+        ],
+        "tax": "475.00",
+        "discount": null,
+        "total": "5224.97",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GB74ZCME87766646211207",
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "52721574",
+        "invoice_date": "2019-04-13",
+        "due_date": null,
+        "seller": {
+          "name": "Young-Wilkinson",
+          "address": "88051 Martin Street Apt: 011 2899 Debbie Camp North Jesseview, ND 76590"
+        },
+        "client": {
+          "name": "Robertson Inc",
+          "address": "Lake Jasmineside, MT 85989"
+        },
+        "items": [
+          {
+            "description": "AMD Dual Core 3.9Ghz 4GB DDR3 S00GB WiFi Windows 10 office Desktop PC Computer",
+            "quantity": "1",
+            "total_price": "274.99"
+          },
+          {
+            "description": "Ryzen Gaming Computer",
+            "quantity": "5",
+            "total_price": "4136"
+          },
+          {
+            "description": "10 Core Gaming Computer Desktop PC Tower 1T 16GB R7 CUSTOM BUILT REDIBLACK",
+            "quantity": "2",
+            "total_price": "813.98"
+          }
+        ],
+        "tax": "475",
+        "discount": null,
+        "total": "5224.97",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GBZ4ZCME87766646211207",
+          "payment_method": "IBAN"
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 1.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 1.0,
+        "seller_address": 0.0,
+        "client_address": 0.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 1.0
+      },
+      "attempts": 1,
+      "input_tokens": 1625,
+      "output_tokens": 411,
+      "latency_s": 19.1512883999967
+    },
+    {
+      "id": "batch1-0162",
+      "truth": {
+        "invoice_number": "96382825",
+        "invoice_date": "2018-05-03",
+        "due_date": null,
+        "seller": {
+          "name": "Cain, Thomas and Best",
+          "address": "0617 Caldwell Locks\nWest Keithchester, MA 62327"
+        },
+        "client": {
+          "name": "Howard Ltd",
+          "address": "USS Kelly\nFPO AA 90481"
+        },
+        "items": [
+          {
+            "description": "6'x3' Multi Pietra Dura Design Marble Dining Room Table Top Furniture Decor E764",
+            "quantity": "3.00",
+            "total_price": "17672.06"
+          }
+        ],
+        "tax": "1606.55",
+        "discount": null,
+        "total": "17672.06",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GB44MKPX92113644829638",
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "96382825",
+        "invoice_date": "2018-03-05",
+        "due_date": null,
+        "seller": {
+          "name": "Cain, Thomas and Best",
+          "address": "0617 Caldwell Locks\nUSS Kelly\nWest Keithchester, MA 62327"
+        },
+        "client": {
+          "name": "Howard Ltd",
+          "address": "FPO AA 90481"
+        },
+        "items": [
+          {
+            "description": "6'x3' Multi Pietra Dura Design Marble Dining Room Table Top Furniture Decor E764",
+            "quantity": "3",
+            "total_price": "16065.51"
+          }
+        ],
+        "tax": "1606.55",
+        "discount": null,
+        "total": "17672.06",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 0.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 1.0,
+        "seller_address": 1.0,
+        "client_address": 0.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 0.0
+      },
+      "attempts": 1,
+      "input_tokens": 1526,
+      "output_tokens": 274,
+      "latency_s": 19.566664100042544
+    },
+    {
+      "id": "batch1-1206",
+      "truth": {
+        "invoice_number": "99749241",
+        "invoice_date": "2017-05-07",
+        "due_date": null,
+        "seller": {
+          "name": "Wilkinson Group",
+          "address": "5095 Sarah Forges\nDanielmouth, VT 09238"
+        },
+        "client": {
+          "name": "Brooks Ltd",
+          "address": "91650 Kevin Groves\nSouth Corey, IA 79531"
+        },
+        "items": [
+          {
+            "description": "25\"x25\" White Marble Top Counter Table Carnelian Marquetry Art Columbus Day Gift",
+            "quantity": "3.00",
+            "total_price": "9002.40"
+          },
+          {
+            "description": "6'x3' Black Marble Dining Table Pietradura Inlay Scagaliola Stone Decorate H3096",
+            "quantity": "2.00",
+            "total_price": "17264.10"
+          },
+          {
+            "description": "48 Inch Marble Dinning Table Lapis Lazuli Stone Hall Table with Geometrical Art",
+            "quantity": "1.00",
+            "total_price": "3740.00"
+          },
+          {
+            "description": "18\" White Marble Coffee Table Top Carnelian Floral Inlay Art Furniture Gift W541",
+            "quantity": "5.00",
+            "total_price": "2170.52"
+          },
+          {
+            "description": "16\"x16\" Marble Top Customize Table Lapis Lazuli Marquetry Inlaid Halloween Gift",
+            "quantity": "4.00",
+            "total_price": "3520.00"
+          }
+        ],
+        "tax": "3245.18",
+        "discount": null,
+        "total": "35697.02",
+        "payment": {
+          "bank_name": null,
+          "account_number": "GB37YVFJ12278372810464",
+          "payment_method": null
+        }
+      },
+      "prediction": {
+        "invoice_number": "99749241",
+        "invoice_date": "2017-07-05",
+        "due_date": null,
+        "seller": {
+          "name": "Wilkinson Group",
+          "address": "5095 Sarah Forges\nDanielmouth, VT 09238"
+        },
+        "client": {
+          "name": "Brooks Ltd",
+          "address": "91650 Kevin Groves\nSouth Corey, IA 79531"
+        },
+        "items": [
+          {
+            "description": "25\"x25 White Marble Counter Table Carnelian Marquetry Art Columbus Day Gift",
+            "quantity": "3",
+            "total_price": "9002.4"
+          },
+          {
+            "description": "6'x3' Black Marble Dining Table Pietradura Scagaliola Stone Decorate H3096",
+            "quantity": "2",
+            "total_price": "17264.1"
+          },
+          {
+            "description": "48 Inch Marble Dinning Table Lapis Lazuli Stone Hall Table with Geometrical Art",
+            "quantity": "1",
+            "total_price": "3740"
+          },
+          {
+            "description": "18\" White Marble Coffee Table Top Carnelian Floral Inlay Art Furniture Gift W541",
+            "quantity": "5",
+            "total_price": "2170.52"
+          },
+          {
+            "description": "16\"xl6\" Marble Top Customize Table Lapis Lazuli Marquetry Inlaid Halloween Gift",
+            "quantity": "4",
+            "total_price": "3520"
+          }
+        ],
+        "tax": "3245.18",
+        "discount": null,
+        "total": "35697.02",
+        "payment": {
+          "bank_name": null,
+          "account_number": null,
+          "payment_method": null
+        }
+      },
+      "scores": {
+        "invoice_number": 1.0,
+        "invoice_date": 0.0,
+        "due_date": 1.0,
+        "seller_name": 1.0,
+        "client_name": 1.0,
+        "seller_address": 1.0,
+        "client_address": 1.0,
+        "tax": 1.0,
+        "total": 1.0,
+        "items_count": 1.0,
+        "items_total_price_f1": 1.0
+      },
+      "attempts": 2,
+      "input_tokens": 4170,
+      "output_tokens": 1028,
+      "latency_s": 29.869204299990088
+    }
+  ]
+}
