@@ -1,4 +1,4 @@
-.PHONY: install lint format typecheck test check run up down logs
+.PHONY: install lint format typecheck test check run up down logs eval-download eval-ocr
 
 install:
 	uv sync --all-extras
@@ -12,7 +12,7 @@ format:
 	uv run ruff format .
 
 typecheck:
-	uv run mypy src scripts tests
+	uv run mypy src scripts tests eval
 
 test:
 	uv run pytest
@@ -30,3 +30,9 @@ down:
 
 logs:
 	docker compose logs -f api
+
+eval-download:
+	uv run python eval/download_dataset.py
+
+eval-ocr:
+	uv run python eval/ocr_eval.py
