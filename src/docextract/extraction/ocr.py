@@ -25,6 +25,7 @@ OCR_PRESETS: dict[str, OcrConfig] = {
     "psm6_gray": OcrConfig(psm=6, grayscale=True),
     "psm6_binarized": OcrConfig(psm=6, grayscale=True, threshold=160),
     "psm6_upscaled": OcrConfig(psm=6, grayscale=True, scale=1.5),
+    "psm6_binarized_upscaled": OcrConfig(psm=6, grayscale=True, threshold=160, scale=1.5),
 }
 
 

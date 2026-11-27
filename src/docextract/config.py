@@ -25,7 +25,7 @@ class Settings(BaseSettings):
     max_pages: int = 10
     min_chars_per_page: int = 50
 
-    ocr_preset: str = "baseline"
+    ocr_preset: str = "psm6_binarized_upscaled"
     ocr_lang: str = "eng"
 
 
