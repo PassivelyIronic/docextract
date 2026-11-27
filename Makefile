@@ -1,4 +1,4 @@
-.PHONY: install lint format typecheck test check run up down logs eval-download eval-ocr
+.PHONY: install lint format typecheck test check run up down logs eval-download eval-ocr eval-extract
 
 install:
 	uv sync --all-extras
@@ -36,3 +36,6 @@ eval-download:
 
 eval-ocr:
 	uv run python eval/ocr_eval.py
+
+eval-extract:
+	uv run python eval/extraction_eval.py

@@ -105,7 +105,7 @@ def main() -> None:
         "per_sample": per_sample,
     }
     out_path = args.out_dir / f"ocr_{stamp}.json"
-    out_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    out_path.write_text(json.dumps(report, indent=2), encoding="utf-8", newline="\n")
     print(f"\nSaved {out_path}")
 
 
