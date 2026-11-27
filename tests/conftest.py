@@ -71,6 +71,9 @@ class FakeLLM:
     def model(self) -> str:
         return self._model
 
+    def add_responses(self, responses: Iterable[str]) -> None:
+        self._responses.extend(responses)
+
     def complete_json(self, messages: list[Message]) -> LLMResponse:
         self.calls.append(list(messages))
         if not self._responses:
